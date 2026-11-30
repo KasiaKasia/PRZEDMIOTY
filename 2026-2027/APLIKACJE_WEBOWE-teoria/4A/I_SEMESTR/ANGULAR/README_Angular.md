@@ -740,3 +740,182 @@ Przykład:
 **pozwala wstrzyknąć zależność bez konstruktora.**
 
 **inject()** ma jeszcze jedną dużą zaletę: można go **używać także poza konstruktorem klasy**, np. w funkcyjnych **guardach**:
+
+## ngModel - WALIDACJA
+
+### Krok po kroku
+
+W komponecie App
+
+```TS
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, FormsModule],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  osoba = {
+    imie: '',
+    telefon: '',
+    wiek: null as number | null,
+    email: ''
+  };
+
+  zapisz() {
+    console.log(this.osoba);
+  }
+}
+```
+W szblonie `app.html`
+
+```TS
+<label for="imie">Imię:</label>
+
+<input
+  type="text"
+  id="imie"
+  name="imie"
+  [(ngModel)]="osoba.imie"
+  #imie="ngModel"
+  required
+  minlength="3"
+  maxlength="20"
+>
+
+@if (imie.touched && imie.invalid) {
+
+  @if (imie.errors?.['required']) {
+    <p>Pole imię jest wymagane.</p>
+  }
+
+  @if (imie.errors?.['minlength']) {
+    <p>Imię musi zawierać minimum 3 znaki.</p>
+  }
+
+  @if (imie.errors?.['maxlength']) { 
+    <p>Imię może zawierać maksymalnie 20 znaków.</p>
+  }
+
+}
+```
+
+`#imie="ngModel"` - Tworzymy zmienną **referencyjną imie, dzięki której mamy dostęp do informacji o stanie i poprawności pola formularza**.
+
+**Właściwość**	  **Znaczenie**
+
+* `imie.valid`	    Pole jest poprawnie uzupełnione
+* `imie.invalid`	  Pole zawiera błędy
+* `imie.touched`	  Użytkownik wszedł do pola i je opuścił
+* `imie.untouched`	Pole nie zostało jeszcze oznaczone jako odwiedzone
+* `imie.dirty`	    Użytkownik zmienił wartość pola
+* `imie.pristine`	  Użytkownik nie zmienił wartości pola
+* `imie.errors`	    Obiekt zawierający błędy walidacji
+* `imie.value`	    Aktualna wartość pola
+
+
+**Zapis:**
+
+`@if (imie.touched && imie.invalid)`
+
+oznacza, że **komunikaty o błędach zostaną wyświetlone dopiero wtedy, gdy użytkownik opuści pole i jego wartość będzie niepoprawna**.
+
+### **Walidacja – czy wprowadzone znaki są cyframi**
+**Przykład numeru telefonu, który musi składać się dokładnie z 9 cyfr.**
+```HTML
+<label for="telefon">Telefon:</label>
+
+<input
+  type="text"
+  id="telefon"
+  name="telefon"
+  [(ngModel)]="osoba.telefon"
+  #telefon="ngModel"
+  required
+  pattern="[0-9]{9}"
+>
+```
+```TS
+@if (telefon.touched && telefon.invalid) {
+
+  @if (telefon.errors?.['required']) {
+    <p>Numer telefonu jest wymagany.</p>
+  }
+
+  @if (telefon.errors?.['pattern']) {
+    <p>Numer telefonu musi zawierać dokładnie 9 cyfr.</p>
+  }
+
+}
+```
+
+**pattern wykorzystuje wyrażenia regularne (Regex).**
+
+**Wyrażenie**	                **Znaczenie**
+
+* `[0-9]+`	                    Jedna lub więcej cyfr
+* `[0-9]{9}`	                  Dokładnie 9 cyfr
+* `[0-9]{3,6}`	                Od 3 do 6 cyfr
+* `[A-Za-z]+`	                  Wyłącznie litery alfabetu angielskiego
+* `[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]+`	Litery, również polskie
+* `[A-Za-z0-9]+`	              Litery i cyfry
+* `[A-Z]{2}[0-9]{4}`	          Dwie wielkie litery i cztery cyfry
+
+
+**Sprawdzenie błędów za pomocą `hasError()`**
+Istnieje również alternatywny, bardziej czytelny zapis sprawdzania błędów.
+
+**Zamiast:**
+```TS
+@if (imie.errors?.['required']) {
+  <p>Pole jest wymagane.</p>
+}
+```
+
+**możemy napisać:**
+```TS
+@if (imie.hasError('required')) {
+  <p>Pole jest wymagane.</p>
+}
+```
+
+**Analogicznie dla pozostałych walidatorów:**
+```TS
+imie.hasError('required')
+imie.hasError('minlength')
+imie.hasError('maxlength')
+telefon.hasError('pattern')
+wiek.hasError('min')
+wiek.hasError('max')
+email.hasError('email')
+```
+
+
+**Zmiana wyglądu pola w zależności od walidacji – CSS**
+Angular automatycznie przypisuje odpowiednie klasy CSS do pól formularza.
+
+```CSS
+input.ng-invalid.ng-touched {
+    border: 2px solid red;
+    background-color: #fff0f0;
+}
+
+input.ng-valid.ng-touched {
+    border: 2px solid green;
+    background-color: #f0fff0;
+}
+
+p {
+    color: red;
+    font-size: 13px;
+}
+
+button:disabled {
+    background-color: lightgray;
+    cursor: not-allowed;
+}
+```
