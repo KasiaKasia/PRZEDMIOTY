@@ -642,3 +642,79 @@ Kombinacja różnych topologii (np. gwiazda + magistrala lub gwiazda + pierście
 | Bezpieczeństwo | Łatwiej podsłuchać lub włamać się niż w sieci przewodowej |
 | Niższa prędkość | Wolniejsza transmisja niż przez kabel Ethernet |
 | Zużycie energii | Urządzenia mobilne szybciej rozładowują baterię |
+
+
+---
+
+## Polityka bezpieczeństwa w sieci
+
+
+**Polityka bezpieczeństwa sieci (Network Security Policy) to zbiór zasad, procedur i wytycznych, które określają:**
+
+* jak chronić dane i zasoby sieciowe,
+* kto i w jaki sposób może korzystać z sieci,
+* jakie działania są dozwolone, a jakie zabronione,
+* jak reagować w razie incydentów bezpieczeństwa
+
+
+Innymi słowy: to **plan działania**, który pomaga organizacji **utrzymać poufność, integralność i dostępność danych** (zasada CIA: Confidentiality, Integrity, Availability).
+
+
+### **Główne cele polityki bezpieczeństwa**
+
+
+1. **Poufność (Confidentiality)** – ochrona danych przed nieautoryzowanym dostępem.
+
+👉 np. szyfrowanie, uwierzytelnianie użytkowników.
+
+2.**Integralność (Integrity)** – zapobieganie nieautoryzowanym zmianom danych.
+
+👉 np. sumy kontrolne, kopie zapasowe.
+
+3. **Dostępność (Availability)** – zapewnienie, że dane i usługi są dostępne, gdy są potrzebne.
+
+👉 np. ochrona przed atakami DDoS, redundancja serwerów.
+
+
+### **Rodzaje polityk bezpieczeństwa w sieci**
+
+1. **Polityka dostępu do sieci (Access Control Policy)**
+**Określa, kto może korzystać z sieci i w jakim zakresie.**
+
+🔹 Przykład: pracownicy działu finansowego mają dostęp do serwera księgowego, ale nie do serwera HR.
+
+2. **Polityka haseł (Password Policy)**
+**Ustala reguły dotyczące złożoności, długości i zmiany haseł.**
+
+🔹 Przykład: hasło musi mieć min. 10 znaków, zawierać litery, cyfry i znaki specjalne, zmiana co 90 dni.
+
+3. **Polityka korzystania z Internetu (Acceptable Use Policy)**
+
+**Określa, w jaki sposób można korzystać z Internetu w pracy.**
+
+🔹 Przykład: zakaz wchodzenia na strony o treści niezgodnej z prawem lub niezwiązanej z pracą.
+
+4. **Polityka zapory sieciowej (Firewall Policy)**
+
+**Definiuje, które połączenia są dozwolone, a które blokowane.**
+
+🔹 Przykład: ruch przychodzący na port 22 (SSH) dozwolony tylko z sieci firmowej.
+
+5. **Polityka aktualizacji i łatania systemów (Patch Management Policy)**
+
+**Określa zasady instalowania poprawek bezpieczeństwa.**		
+
+🔹 Przykład: wszystkie serwery muszą być aktualizowane co najmniej raz w miesiącu.
+
+6. **Polityka tworzenia kopii zapasowych (Backup Policy)**
+
+**Wskazuje, jak i kiedy wykonywać backupy danych.**
+
+🔹 Przykład: codzienna kopia danych na serwer zewnętrzny, przechowywana przez 30 dni.
+
+7.	**Polityka reagowania na incydenty (Incident Response Policy)**
+
+**Opisuje procedury w razie włamania, ataku lub awarii.**
+
+🔹 Przykład: po wykryciu ataku DDoS administrator odłącza serwer i powiadamia zespół SOC.
+
