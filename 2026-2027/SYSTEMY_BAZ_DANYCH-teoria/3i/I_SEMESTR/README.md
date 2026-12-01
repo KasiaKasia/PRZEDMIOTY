@@ -1244,7 +1244,7 @@ CREATE TABLE klasy (
     id_klasy INT NOT NULL,
     nazwa VARCHAR(10) NOT NULL,
     profil VARCHAR(50)
-) ENGINE=InnoDB;
+);
 
 
 CREATE TABLE uczniowie (
