@@ -16,7 +16,7 @@ export class App {
     email: ''
   };
 
-  zapisz() {
-    console.log(this.osoba);
+  zapisz(formularz: any) {
+    console.log(formularz);  
   }
 }

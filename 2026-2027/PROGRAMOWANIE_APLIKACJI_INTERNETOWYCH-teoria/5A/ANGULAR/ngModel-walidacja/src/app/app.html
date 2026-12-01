@@ -179,7 +179,7 @@
 <main class="main">
   <div class="content">
     <div class="pole-formularza">
-      <form #formularz="ngForm" (ngSubmit)="zapisz()">
+      <form #formularz="ngForm" (ngSubmit)="zapisz(formularz)">
 
         <label for="imie">Imię:</label>
 
@@ -188,34 +188,32 @@
           id="imie"
           name="imie"
           [(ngModel)]="osoba.imie"
-          #imie="ngModel"
+          #refImie="ngModel"
           required
           minlength="3"
           maxlength="20">
         <div class="walidacja">
-          @if (imie.touched && imie.invalid) {
+          @if (refImie.touched && refImie.invalid) {
+            @if (refImie.errors?.['required']) {
+             <p>Pole imię jest wymagane.</p>
+            }
 
-          @if (imie.errors?.['required']) {
-          <p>Pole imię jest wymagane.</p>
-          }
+            @if (refImie.errors?.['minlength']) {
+              <p>Imię musi zawierać minimum 3 znaki.</p>
+            }
 
-          @if (imie.errors?.['minlength']) {
-          <p>Imię musi zawierać minimum 3 znaki.</p>
-          }
-
-          @if (imie.errors?.['maxlength']) {
-          <p>Imię może zawierać maksymalnie 20 znaków.</p>
-          }
-
+            @if (refImie.errors?.['maxlength']) {
+              <p>Imię może zawierać maksymalnie 20 znaków.</p>
+            }
           }
         </div>
-       <!--
+      
         <button
           type="submit"
-          [disabled]="formularz.invalid">
+         >
           Zapisz
         </button>
-        --> 
+      
 
       </form>
 
