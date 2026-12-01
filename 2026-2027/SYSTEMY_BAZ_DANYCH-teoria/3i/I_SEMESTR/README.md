@@ -1231,9 +1231,7 @@ powinno zostać odrzucone.
 **Krok 1. Utworzenie bazy danych**
 
 ```SQL
-CREATE DATABASE szkola
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_polish_ci;
+CREATE DATABASE szkola;
 
 USE szkola;
 ```
