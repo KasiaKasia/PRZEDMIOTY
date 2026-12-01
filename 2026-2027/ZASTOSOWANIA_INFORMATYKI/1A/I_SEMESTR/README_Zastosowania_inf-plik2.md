@@ -683,10 +683,21 @@ Innymi słowy: to **plan działania**, który pomaga organizacji **utrzymać pou
 
 🔹 Przykład: pracownicy działu finansowego mają dostęp do serwera księgowego, ale nie do serwera HR.
 
+ 
+#### Podstawowe mechanizmy kontroli dostępu
+
+![Podstawowe mechanizmy kontroli dostępu](img/kontrola_dostepu.png)
+
+Uwierzytelnianie, autoryzacja i rozliczalność tworzą model **AAA** (**Authentication**, **Authorization**, **Accounting**).
+
 2. **Polityka haseł (Password Policy)**
 **Ustala reguły dotyczące złożoności, długości i zmiany haseł.**
 
 🔹 Przykład: hasło musi mieć min. 10 znaków, zawierać litery, cyfry i znaki specjalne, zmiana co 90 dni.
+
+#### Cechy bezpiecznego hasła
+
+![Cechy bezpiecznego hasła](img/cechy_bezpiecznego_hasla.png)
 
 3. **Polityka korzystania z Internetu (Acceptable Use Policy)**
 
@@ -717,4 +728,21 @@ Innymi słowy: to **plan działania**, który pomaga organizacji **utrzymać pou
 **Opisuje procedury w razie włamania, ataku lub awarii.**
 
 🔹 Przykład: po wykryciu ataku DDoS administrator odłącza serwer i powiadamia zespół SOC.
+
+
+
+Polityka dostępu do sieci (Access Control Policy)
+1. Definicja
+Polityka dostępu do sieci (Access Control Policy) to zbiór zasad, procedur i mechanizmów bezpieczeństwa określających, kto, kiedy, w jaki sposób oraz do jakich zasobów sieciowych może uzyskać dostęp.
+
+Jej głównym celem jest ochrona infrastruktury informatycznej, danych oraz usług przed nieautoryzowanym dostępem, nieuprawnioną modyfikacją i wykorzystaniem.
+
+Polityka dostępu określa między innymi:
+- Kto może korzystać z sieci.
+- Do jakich zasobów użytkownik ma dostęp.
+- Jakie operacje użytkownik może wykonywać.
+- W jaki sposób użytkownik potwierdza swoją tożsamość.
+- Jakie urządzenia mogą zostać podłączone do sieci.
+- W jaki sposób monitorowana jest aktywność użytkowników.
+- Kiedy dostęp powinien zostać ograniczony lub odebrany.
 
