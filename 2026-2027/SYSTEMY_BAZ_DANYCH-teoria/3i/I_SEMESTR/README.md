@@ -1252,7 +1252,7 @@ CREATE TABLE uczniowie (
     imie VARCHAR(30) NOT NULL,
     nazwisko VARCHAR(50) NOT NULL,
     id_klasy INT NOT NULL
-) ENGINE=InnoDB;
+);
 ```
 
 ***Krok 3. Wprowadzenie danych**
