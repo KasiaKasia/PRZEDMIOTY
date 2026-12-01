@@ -173,6 +173,8 @@ p {
 
 `<link rel="stylesheet" href="css/style.css">`
 
+
+
 ## Podstawowe właściwości CSS – formatowanie tekstu
 
 | Właściwość CSS    | Przykład                     | Działanie                 |
