@@ -699,21 +699,52 @@ Uwierzytelnianie, autoryzacja i rozliczalność tworzą model **AAA** (**Authent
 
 ![Cechy bezpiecznego hasła](img/cechy_bezpiecznego_hasla.png)
 
-3. **Polityka korzystania z Internetu (Acceptable Use Policy)**
+3. **Polityka korzystania z Internetu (Acceptable Use Policy)** 
 
 **Określa, w jaki sposób można korzystać z Internetu w pracy.**
 
+**Cele polityki korzystania z Internetu**
+* Ochrona użytkowników przed zagrożeniami internetowymi.
+* Ochrona danych osobowych i informacji poufnych.
+* Zapobieganie infekcjom złośliwym oprogramowaniem.
+* Ograniczenie ryzyka cyberataków.
+* Zapobieganie nieautoryzowanemu korzystaniu z zasobów sieciowych.
+* Ochrona infrastruktury informatycznej organizacji.
+* Kształtowanie odpowiedzialnych zachowań użytkowników Internetu.
+
 🔹 Przykład: zakaz wchodzenia na strony o treści niezgodnej z prawem lub niezwiązanej z pracą.
+
+![Polityka korzystania z Internetu](img/polityka_korzystania_z_internetu.png)
 
 4. **Polityka zapory sieciowej (Firewall Policy)**
 
 **Definiuje, które połączenia są dozwolone, a które blokowane.**
 
+**Cele polityki zapory sieciowej**
+* Ochrona sieci wewnętrznej przed nieautoryzowanym dostępem.
+* Kontrolowanie ruchu przychodzącego i wychodzącego.
+* Blokowanie niebezpiecznych lub niedozwolonych połączeń.
+* Ograniczanie dostępu do określonych usług sieciowych.
+* Ochrona serwerów i komputerów użytkowników.
+* Monitorowanie i rejestrowanie ruchu sieciowego.
+* Ograniczanie możliwości rozprzestrzeniania się zagrożeń pomiędzy segmentami sieci.
+
 🔹 Przykład: ruch przychodzący na port 22 (SSH) dozwolony tylko z sieci firmowej.
+
 
 5. **Polityka aktualizacji i łatania systemów (Patch Management Policy)**
 
 **Określa zasady instalowania poprawek bezpieczeństwa.**		
+
+**Cele polityki aktualizacji**
+* Usuwanie luk bezpieczeństwa w oprogramowaniu.
+* Ograniczanie ryzyka cyberataków.
+* Ochrona przed złośliwym oprogramowaniem.
+* Zwiększanie stabilności systemów informatycznych.
+* Poprawa wydajności i niezawodności oprogramowania.
+* Zapewnienie kompatybilności systemów i aplikacji.
+* Ograniczanie ryzyka nieautoryzowanego dostępu do danych.
+* Zapewnienie ciągłości działania organizacji.
 
 🔹 Przykład: wszystkie serwery muszą być aktualizowane co najmniej raz w miesiącu.
 
@@ -723,26 +754,30 @@ Uwierzytelnianie, autoryzacja i rozliczalność tworzą model **AAA** (**Authent
 
 🔹 Przykład: codzienna kopia danych na serwer zewnętrzny, przechowywana przez 30 dni.
 
+**Cele polityki tworzenia kopii zapasowych**
+* Ochrona danych przed przypadkowym usunięciem.
+* Ochrona przed skutkami ataków ransomware.
+* Zapewnienie ciągłości działania organizacji.
+* Ograniczenie skutków awarii sprzętu i oprogramowania.
+* Zapewnienie możliwości odtworzenia systemów informatycznych.
+* Ograniczenie strat finansowych wynikających z utraty danych.
+* Ochrona przed skutkami pożarów, zalania i kradzieży sprzętu.
+
+
 7.	**Polityka reagowania na incydenty (Incident Response Policy)**
 
 **Opisuje procedury w razie włamania, ataku lub awarii.**
 
+**Cele polityki reagowania na incydenty**
+* Szybkie wykrywanie zagrożeń bezpieczeństwa.
+* Ograniczanie skutków cyberataków.
+* Zapobieganie rozprzestrzenianiu się złośliwego oprogramowania.
+* Ochrona danych osobowych i informacji poufnych.
+* Zabezpieczanie dowodów cyfrowych.
+* Przywracanie prawidłowego działania systemów.
+* Zapewnienie ciągłości działania organizacji.
+* Zapobieganie podobnym incydentom w przyszłości.
+
 🔹 Przykład: po wykryciu ataku DDoS administrator odłącza serwer i powiadamia zespół SOC.
 
-
-
-Polityka dostępu do sieci (Access Control Policy)
-1. Definicja
-Polityka dostępu do sieci (Access Control Policy) to zbiór zasad, procedur i mechanizmów bezpieczeństwa określających, kto, kiedy, w jaki sposób oraz do jakich zasobów sieciowych może uzyskać dostęp.
-
-Jej głównym celem jest ochrona infrastruktury informatycznej, danych oraz usług przed nieautoryzowanym dostępem, nieuprawnioną modyfikacją i wykorzystaniem.
-
-Polityka dostępu określa między innymi:
-- Kto może korzystać z sieci.
-- Do jakich zasobów użytkownik ma dostęp.
-- Jakie operacje użytkownik może wykonywać.
-- W jaki sposób użytkownik potwierdza swoją tożsamość.
-- Jakie urządzenia mogą zostać podłączone do sieci.
-- W jaki sposób monitorowana jest aktywność użytkowników.
-- Kiedy dostęp powinien zostać ograniczony lub odebrany.
-
+ 
