@@ -199,4 +199,98 @@ po `git revert hash`
 dd - wytnij linie
 p- wstaw
 
-`git -interactive HEAD~2`
+`git rebase -i HEAD~2`
+
+
+**Branch – gałąź w Git**
+Gałąź umożliwia pracę nad nową funkcjonalnością, poprawianie błędów lub testowanie nowych rozwiązań bez modyfikowania głównej gałęzi `main`.
+
+**Tworzenie nowej gałęzi**
+`git branch logowanie`
+
+Polecenie tworzy gałąź logowanie, ale nie przełącza na nią użytkownika.
+
+
+**Przełączenie na gałąź**
+`git switch logowanie`
+
+
+**Można również zastosować starsze polecenie:**
+`git checkout logowanie`
+
+
+**Utworzenie gałęzi i jednoczesne przełączenie**
+`git switch -c logowanie`
+
+
+Lub:
+`git checkout -b logowanie`
+
+**Wyświetlenie wszystkich lokalnych gałęzi**
+`git branch`
+
+
+**Praktyczny przykład wykorzystania branch**
+Załóżmy, że w projekcie tworzona jest aplikację internetową i chcą dodać formularz logowania.
+
+*Najpierw tworzymy nową gałąź:*
+`git switch -c logowanie`
+
+
+*Następnie wprowadzamy zmiany w plikach projektu i zapisujemy je:*
+`git add .`
+`git commit -m "Dodanie formularza logowania"`
+
+
+*Wracamy na główną gałąź:*
+git switch main
+
+
+*Łączymy obie gałęzie:*
+git merge logowanie
+
+
+*Po połączeniu możemy usunąć niepotrzebną gałąź:*
+`git branch -d logowanie`
+
+**Tag – znacznik w Git**
+**Tag** służy do oznaczenia **konkretnego momentu w historii projektu**. Najczęściej wykorzystuje się go do oznaczania kolejnych wersji aplikacji.
+
+*Przykładowo:*
+* v1.0.0 – pierwsza wersja aplikacji,
+* v1.1.0 – dodanie nowej funkcjonalności,
+* v1.1.1 – poprawienie błędu,
+* v2.0.0 – nowa główna wersja aplikacji.
+
+
+**Tworzenie prostego tagu**
+`git tag v1.0.0`
+
+
+**Tag zostanie przypisany do aktualnego commita.**
+**Tworzenie tagu z opisem (tag adnotowany)**
+`git tag -a v1.0.0 -m "Pierwsza wersja aplikacji"`
+
+
+Taki tag przechowuje dodatkowe informacje, między innymi autora, datę i komunikat. Jest szczególnie przydatny przy oznaczaniu oficjalnych wydań aplikacji.
+
+**Wyświetlenie wszystkich tagów**
+`git tag`
+
+
+**Wyświetlenie informacji o konkretnym tagu**
+`git show v1.0.0`
+
+
+**Przejście do oznaczonej wersji projektu**
+`git checkout v1.0.0`
+
+
+**Możemy w ten sposób zobaczyć, jak wyglądał projekt w wersji v1.0.0.**
+
+Git przejdzie wtedy w stan `detached HEAD`. Jeżeli chcemy rozwijać tę wersję, najlepiej utworzyć na jej podstawie nową gałąź:
+`git switch -c poprawki-v1 v1.0.0`
+
+
+**Usunięcie lokalnego tagu**
+`git tag -d v1.0.0`
