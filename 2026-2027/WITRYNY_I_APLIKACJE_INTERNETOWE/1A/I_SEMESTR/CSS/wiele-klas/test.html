@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ćwiczen`ia HTML i CSS – klasy i identyfikatory</title>
+
+        <style>
+        /* Pierwsza grupa klas */
+        .produkt1 {
+            color: red;
+        }
+        .promocja1 {
+            color: green;
+        }
+        .produkt_dnia1{
+            color: orange;
+        }
+        .brak1{
+            color: blue;
+        }
+
+        /* Druga grupa klas
+        
+        Jak zmienie kolejność klas w css to zmieni się kolor tekstu, bo ostatnia klasa ma pierwszeństwo.
+        */
+        .produkt2 {
+            color: red;
+        }   
+        .promocja2 {
+            color: purple;
+        }
+        .produkt2, .promocja2 {
+            color: green;
+        }
+
+        .produkt_dnia2{
+            color: orange;
+        }
+
+        .brak2{
+            color: blue;
+        }
+
+
+        /* 
+        trzecia  grupa klas
+        */
+       .produkt3 {
+            color: red;
+        }   
+        .promocja3 {
+            color: purple;
+        }
+        /*
+        Przeglądarka szuka elementu posiadającego klasę promocja3, który znajduje się wewnątrz innego elementu posiadającego klasę produkt3.
+      
+        Zadziała tylko wtedy, gdy element z klasą promocja3 jest wewnątrz elementu z klasą produkt3.
+        <div class="produkt3">
+            <div class="promocja3">monitor</div>
+        </div>
+        
+        */
+        .produkt3 .promocja3 {
+            color: green;
+        }
+
+        .produkt_dnia3{
+            color: orange;
+        }
+
+        .brak3{
+            color: blue;
+        }
+
+        /* 
+        Czwarta grupa klas 
+        */
+  
+        /*
+        Taki zapis oznacza logiczne I (AND), czyli element musi posiadać jednocześnie obie klasy.
+        Oba elementy posiadają jednocześnie klasę produkt4 i klasę promocja4.
+
+        Kolejność klas w atrybucie class nie ma znaczenia.
+
+        W tym przypadku kolejność zapisu reguł w CSS nie ma znaczenia, ponieważ selektor .produkt4.promocja4 ma większą specyficzność.
+        .produkt4.promocja4 {
+            color: green;
+        }
+
+        .produkt4 {
+            color: red;
+        }
+
+        .promocja4 {
+            color: purple;
+        }
+        */
+
+        .produkt4 {
+            color: red;
+        }   
+        .promocja4 {
+            color: purple;
+        }
+
+        .produkt4.promocja4 {
+            color: green;
+        }
+     
+        .produkt_dnia4{
+            color: orange;
+        }
+
+        .brak4{
+            color: blue;
+        }
+
+
+    </style>
+
+    </head>
+    <body>
+        <h1>Zad 1</h1>
+        <div class="produkt1">lenovo</div>
+        <div class="produkt1 promocja1">monitor</div>
+        <div class="promocja1 produkt1">monitor</div>
+        <div class="produkt1 produkt_dnia1">myszka</div>
+        <div class="produkt1 brak1">klawiatura</div>
+
+        <hr>
+
+        <h1>Zad 2</h1>
+        <div class="produkt2">lenovo</div>
+        <div class="produkt2 promocja2">monitor</div>
+        <div class="promocja2 produkt2">monitor</div>
+        <div class="produkt2 produkt_dnia2">myszka</div>
+        <div class="produkt2 brak2">klawiatura</div>
+        <hr>
+
+        <h1>Zad 3</h1>
+        <div class="produkt3">lenovo</div>
+        <div class="produkt3 promocja3">monitor</div>
+        <div class="promocja3 produkt3">monitor</div>
+        <div class="produkt3 produkt_dnia3">myszka</div>
+        <div class="produkt3 brak3">klawiatura</div>
+
+        <div class="produkt3">
+            <div class="promocja3">monitor</div>
+        </div>
+
+        <h1>Zad 4</h1>
+        <div class="produkt4">lenovo</div>
+        <div class="produkt4 promocja4">monitor</div>
+        <div class="promocja4 produkt4">monitor</div>
+        <div class="produkt4 produkt_dnia4">myszka</div>
+        <div class="produkt4 brak4">klawiatura</div>
+
+        <div class="produkt4">
+            <div class="promocja4">monitor</div>
+        </div>
+    </body>
+</html>
