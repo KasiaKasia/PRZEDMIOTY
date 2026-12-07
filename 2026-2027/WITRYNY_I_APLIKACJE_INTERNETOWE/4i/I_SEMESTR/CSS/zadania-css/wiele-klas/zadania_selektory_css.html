@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadania – selektory CSS</title>
+    <style>
+        /* ZADANIE 1 (5 pkt)
+           Napisz jedną regułę CSS, która zmieni kolor tekstu na zielony (green) wszystkich elementów posiadających klasę produkt1 lub promocja1.
+           Element posiadający wyłącznie klasę brak1 ma pozostać bez zmian.
+        */
+
+        /* Tutaj napisz rozwiązanie zadania 1 */
+
+
+        /* ZADANIE 2 (5 pkt)
+           Napisz jedną regułę CSS, która zmieni kolor tekstu na zielony (green) wyłącznie elementów posiadających klasę promocja2, znajdujących się wewnątrz innego elementu posiadającego klasę produkt2.
+           Pozostałe elementy mają pozostać bez zmian.
+        */
+
+        /* Tutaj napisz rozwiązanie zadania 2 */
+
+
+        /* ZADANIE 3 (5 pkt)
+           Napisz jedną regułę CSS, która zmieni kolor tekstu na zielony (green) wyłącznie elementów posiadających jednocześnie klasy produkt3 i promocja3.
+           Kolejność klas w atrybucie class nie ma znaczenia.
+           Pozostałe elementy mają pozostać bez zmian.
+        */
+
+        /* Tutaj napisz rozwiązanie zadania 3 */
+
+    </style>
+</head>
+<body>
+    <!-- Uzupełnij wyłącznie kod CSS w miejscach oznaczonych komentarzami.
+         Nie zmieniaj kodu HTML. Za każde zadanie można otrzymać 5 pkt.
+         Maksymalna liczba punktów: 15. -->
+
+    <h1>Ćwiczenia – selektory CSS</h1>
+
+    <h2>Zadanie 1</h2>
+    <div class="produkt1">Laptop</div>
+    <div class="promocja1">Monitor</div>
+    <div class="produkt1 promocja1">Klawiatura</div>
+    <div class="brak1">Mysz</div>
+
+    <hr>
+
+    <h2>Zadanie 2</h2>
+    <div class="produkt2">Laptop</div>
+    <div class="promocja2">Monitor</div>
+    <div class="produkt2 promocja2">Klawiatura</div>
+    <div class="produkt2">
+        <div class="promocja2">Mysz</div>
+    </div>
+
+    <hr>
+
+    <h2>Zadanie 3</h2>
+    <div class="produkt3">Laptop</div>
+    <div class="promocja3">Monitor</div>
+    <div class="produkt3 promocja3">Klawiatura</div>
+    <div class="promocja3 produkt3">Mysz</div>
+    <div class="produkt3">
+        <div class="promocja3">Drukarka</div>
+    </div>
+</body>
+</html>
