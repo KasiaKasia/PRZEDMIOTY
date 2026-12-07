@@ -781,3 +781,147 @@ Uwierzytelnianie, autoryzacja i rozliczalność tworzą model **AAA** (**Authent
 🔹 Przykład: po wykryciu ataku DDoS administrator odłącza serwer i powiadamia zespół SOC.
 
  
+## Programowanie rozproszone
+
+
+**Programowanie rozproszone** (ang. Distributed Programming) to **sposób tworzenia oprogramowania, w którym poszczególne części systemu działają na różnych komputerach lub węzłach połączonych za pomocą sieci i współpracują ze sobą, aby wykonać określone zadanie**.
+
+Zamiast wykonywać wszystkie operacje na jednym komputerze, można **rozdzielić je pomiędzy wiele komputerów**.
+
+**Praktyczny przykład – sklep internetowy**
+Wyobraźmy sobie sklep internetowy, w którym poszczególne części systemu działają na oddzielnych serwerach.
+
+![Praktyczny przykład – sklep internetowy](img/rozproszone.svg)
+
+Każdy serwer odpowiada za określone zadanie:
+* **Serwer 1** – zarządzanie produktami.
+* **Serwer 2** – obsługa zamówień.
+* **Serwer 3** – obsługa płatności.
+
+
+### **Cechy programowania rozproszonego**
+
+| **Cecha**	                | **Wyjaśnienie**                                                    |
+| ------------------------- | ------------------------------------------------------------------ |
+| **Rozproszenie**	        | Poszczególne części systemu działają na różnych komputerach.       |
+| **Komunikacja sieciowa**	| Komputery wymieniają między sobą informacje.                       |
+| **Współbieżność**	        | Wiele operacji może być wykonywanych jednocześnie.                 |
+| **Skalowalność**	        | Można dodawać kolejne serwery w przypadku zwiększonego obciążenia. |
+| **Niezależność**	        | Poszczególne części systemu mogą działać niezależnie.              |
+| **Odporność na awarie**	  | Odpowiednio zaprojektowany system może nadal częściowo lub całkowicie działać mimo awarii jednego serwera. |
+
+
+
+**Przykład programowania rozproszonego w JavaScript**
+
+**Aplikacja frontendowa pobiera dane z API działającego na innym komputerze.**
+
+```JavaScript
+fetch("https://jsonplaceholder.typicode.com/users")
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.log(error));
+```
+
+**W tym przypadku:**
+- komputer użytkownika wykonuje kod JavaScript;
+- zdalny serwer przetwarza żądanie;
+- dane są przesyłane przez Internet;
+- komputer użytkownika odbiera i przetwarza odpowiedź.
+Jest to prosty przykład komunikacji w systemie rozproszonym w architekturze klient–serwer.
+
+
+**Zalety i wady programowania rozproszonego**
+| **Zalety**	                                  | **Wady** |
+| --------------------------------------------- | ------------------------------------------------------------------ |
+| **Możliwość zwiększenia wydajności**          |	Większa złożoność oprogramowania                                   |
+| **Rozłożenie obciążenia**	                    | Problemy z komunikacją sieciową                                    |
+| **Możliwość dodawania kolejnych serwerów**	  | Trudniejsze testowanie i debugowanie                               |
+| **Możliwość zwiększenia dostępności systemu** | Problemy z synchronizacją danych                                   |
+| **Niezależne rozwijanie części systemu**      |	Więcej zagrożeń związanych z bezpieczeństwem                       |
+
+
+### **Rodzaje (modele) programowania rozproszonego**
+Systemy rozproszone można **podzielić na kilka podstawowych modeli w zależności od sposobu organizacji komputerów, podziału zadań oraz komunikacji między poszczególnymi elementami systemu**.
+
+
+#### 1. Model klient–serwer (Client–Server)
+W tym modelu **klient wysyła żądanie do serwera, a serwer przetwarza je i zwraca odpowiedź**.
+
+![Model klient–serwer (Client–Server)](img/k-s.svg)
+
+**Cechy charakterystyczne:**
+* Klient inicjuje komunikację.
+* Serwer obsługuje żądania klientów.
+* Jeden serwer może obsługiwać wielu klientów.
+* Klient i serwer pełnią różne funkcje.
+
+Przykłady zastosowania: strony internetowe, aplikacje Angular lub React komunikujące się z REST API, poczta elektroniczna.
+
+#### **2. Model równorzędny (Peer-to-Peer – P2P)**
+W tym modelu **komputery mają równorzędne role. Każdy komputer może jednocześnie pełnić funkcję klienta i serwera**, udostępniając oraz pobierając zasoby.
+
+![Model równorzędny (Peer-to-Peer – P2P)](img/p2p.svg)
+
+**Cechy charakterystyczne:**
+* Brak konieczności istnienia centralnego serwera obsługującego wszystkie operacje.
+* Komputery mają równorzędne role.
+* Każdy węzeł może udostępniać i pobierać dane.
+* Obciążenie może być rozłożone pomiędzy uczestników sieci.
+
+Przykłady zastosowania: BitTorrent, rozproszone udostępnianie plików, sieci blockchain.
+
+#### **3. Model wielowarstwowy (Multi-Tier Architecture)**
+W tym modelu aplikacja jest **podzielona na kilka warstw odpowiedzialnych za różne zadania**.
+
+Najpopularniejszym przykładem jest architektura trójwarstwowa (Three-Tier Architecture).
+
+![Model wielowarstwowy (Multi-Tier Architecture)](img/a-3w.svg)
+
+System staje się rozproszony, gdy poszczególne warstwy działają na niezależnych węzłach i komunikują się przez sieć.
+
+Przykłady zastosowania: sklepy internetowe, dzienniki elektroniczne, systemy bankowe.
+
+#### **4. Model mikroserwisowy (Microservices Architecture)**
+Aplikacja jest podzielona na mniejsze, niezależne usługi, z których każda odpowiada za określoną funkcjonalność.
+
+![Model mikroserwisowy (Microservices Architecture)](img/m-s.svg)
+
+**Cechy charakterystyczne:**
+* Każdy mikroserwis odpowiada za określoną funkcjonalność.
+* Usługi mogą być niezależnie wdrażane i rozwijane.
+* Poszczególne usługi mogą wykorzystywać różne języki programowania.
+* Komunikacja odbywa się np. za pomocą REST API, gRPC lub komunikatów.
+* Poszczególne mikroserwisy można niezależnie skalować.
+
+Przykłady zastosowania: duże platformy e-commerce, serwisy streamingowe, systemy bankowe.
+
+
+#### **5. Model oparty na komunikatach (Message-Oriented Architecture)**
+
+Poszczególne części systemu komunikują się **poprzez wysyłanie i odbieranie komunikatów, często za pośrednictwem brokera wiadomości**.
+
+![Model oparty na komunikatach (Message-Oriented Architecture)](img/m-o-a.svg)
+
+**Cechy charakterystyczne:**
+* Możliwość komunikacji asynchronicznej.
+* Nadawca nie musi czekać na zakończenie przetwarzania przez odbiorcę.
+* Komunikaty mogą być przechowywane w kolejce.
+* Poszczególne części systemu są luźniej powiązane.
+
+Przykładowe technologie: RabbitMQ, Apache Kafka, ActiveMQ.
+
+Przykład: klient składa zamówienie w sklepie internetowym. System wysyła komunikat, który może zostać odebrany przez usługę magazynową oraz usługę wysyłającą powiadomienia.
+
+#### **6. Model obliczeń rozproszonych (Distributed Computing)**
+**Duże zadanie obliczeniowe jest dzielone na mniejsze zadania, które są wykonywane przez różne komputery. Następnie uzyskane wyniki są łączone**
+
+![Model obliczeń rozproszonych (Distributed Computing)](img/d-c.svg)
+
+**Cechy charakterystyczne:**
+* Podział dużego zadania na mniejsze części.
+* Wykorzystanie mocy obliczeniowej wielu komputerów.
+* Możliwość równoległego wykonywania obliczeń.
+* Łączenie częściowych wyników.
+
+Przykłady zastosowania: prognozowanie pogody, obliczenia naukowe, przetwarzanie dużych zbiorów danych, renderowanie grafiki 3D.
