@@ -1,0 +1,42 @@
+.pole-formularza {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 300px;
+}
+
+.walidacja {
+    min-height: 25px;
+}
+
+.walidacja p {
+    color: red;
+    font-size: 13px;
+    margin: 0;
+}
+
+input {
+    padding: 8px;
+}
+
+ 
+
+input.ng-invalid.ng-touched {
+    border: 2px solid red;
+    background-color: #fff0f0;
+}
+
+input.ng-valid.ng-touched {
+    border: 2px solid green;
+    background-color: #f0fff0;
+}
+
+p {
+    color: red;
+    font-size: 13px;
+}
+
+button:disabled {
+    background-color: lightgray;
+    cursor: not-allowed;
+}
