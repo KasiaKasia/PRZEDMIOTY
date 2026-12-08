@@ -925,3 +925,51 @@ Przykład: klient składa zamówienie w sklepie internetowym. System wysyła kom
 * Łączenie częściowych wyników.
 
 Przykłady zastosowania: prognozowanie pogody, obliczenia naukowe, przetwarzanie dużych zbiorów danych, renderowanie grafiki 3D.
+
+
+## Kryptografia
+
+
+**Kryptografia** to dziedzina nauki i techniki **zajmująca się ochroną informacji poprzez ich szyfrowanie, deszyfrowanie oraz zapewnianie bezpieczeństwa komunikacji i danych**. Pochodzi od greckich słów "kryptos" (ukryty) i "graphein" (pisać), co dosłownie oznacza "tajne pisanie". 
+
+W praktyce kryptografia pozwala na przekształcanie **czytelnych danych** (zwanych tekstem jawnym) **w formę nieczytelną** (tekst zaszyfrowany) za **pomocą algorytmów i kluczy**, a następnie na ich odzyskiwanie tylko przez upoważnione osoby.
+
+
+Stanowi jeden z podstawowych elementów **cyberbezpieczeństwa**.
+
+### **Główne elementy kryptografii**
+
+* **Szyfrowanie (encryption)**: Proces konwersji danych na formę zaszyfrowaną, aby uniemożliwić nieautoryzowany dostęp.
+* **Deszyfrowanie (decryption)**: Odwrotny proces, wymagający klucza do przywrócenia oryginalnej formy danych.
+* **Klucze kryptograficzne**: Sekretne wartości używane w algorytmach do szyfrowania i deszyfrowania. Mogą być symetryczne (ten sam klucz do obu procesów) lub asymetryczne (para kluczy: publiczny i prywatny).
+* **Algorytmy kryptograficzne**: Matematyczne procedury, np. AES (symetryczny), RSA (asymetryczny) czy SHA (do haszowania).
+
+
+###  Główne cele kryptografii
+
+| Cel                                     | Znaczenie |
+|-----------------------------------------|---------------------------------------------------|
+| **Poufność (Confidentiality)**          | Dane mogą odczytać tylko uprawnione osoby.        |
+| **Integralność (Integrity)**            | Możliwość wykrycia nieuprawnionej zmiany danych.  |
+| **Uwierzytelnianie (Authentication)**   | Potwierdzenie tożsamości użytkownika lub nadawcy. |
+| **Niezaprzeczalność (Non-repudiation)** | Możliwość wykazania, kto podpisał określone dane. |
+
+### Podstawowe mechanizmy kryptograficzne
+
+| Mechanizm                       | Charakterystyka                                                    | Przykłady        |
+|---------------------------------|--------------------------------------------------------------------|------------------|
+| **Szyfrowanie symetryczne**     | Ten sam tajny klucz służy do szyfrowania i deszyfrowania.          | AES, ChaCha20    |
+| **Szyfrowanie asymetryczne**    | Wykorzystuje klucz publiczny i prywatny.                           | RSA              |
+| **Funkcje skrótu (hashowanie)** | Tworzą skrót danych; nie służą do odzyskiwania oryginalnej treści. | SHA-256, SHA-512 |
+| **Podpis cyfrowy**              | Pozwala zweryfikować autentyczność i integralność danych.          | ECDSA, Ed25519   |
+
+
+### **Zastosowania kryptografii:**
+
+* **Bezpieczeństwo online**: W protokołach jak HTTPS (szyfrowanie stron internetowych), VPN czy end-to-end encryption (E2EE) w komunikatorach (np. Signal, WhatsApp).
+* **Ochrona danych**: W bankowości (karty płatnicze, transakcje), medycynie (rekordy pacjentów) czy wojskowości (tajne komunikaty).
+* **Blockchain i kryptowaluty**: Podstawa Bitcoin i innych, zapewniająca integralność transakcji.
+* **Podpisy cyfrowe**: Weryfikacja autentyczności dokumentów lub oprogramowania.
+
+
+![Kryptografia](img/Klucz-przesuniecie_liter.svg)
