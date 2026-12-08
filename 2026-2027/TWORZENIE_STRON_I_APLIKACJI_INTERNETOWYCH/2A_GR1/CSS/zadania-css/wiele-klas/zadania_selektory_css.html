@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -6,39 +7,87 @@
     <title>Zadania – selektory CSS</title>
     <style>
         /* ZADANIE 1 (5 pkt)
-           Napisz jedną regułę CSS, która zmieni kolor tekstu na zielony (green) wszystkich elementów posiadających klasę produkt1 lub promocja1.
-           Element posiadający wyłącznie klasę brak1 ma pozostać bez zmian.
+           Napisz jedną regułę CSS, która zmieni kolor tekstu
+           na zielony (green) wszystkich elementów posiadających
+           klasę produkt1 lub promocja1.
+
+           Element posiadający wyłącznie klasę brak1
+           ma pozostać bez zmian.
         */
 
         /* Tutaj napisz rozwiązanie zadania 1 */
 
 
+
         /* ZADANIE 2 (5 pkt)
-           Napisz jedną regułę CSS, która zmieni kolor tekstu na zielony (green) wyłącznie elementów posiadających klasę promocja2, znajdujących się wewnątrz innego elementu posiadającego klasę produkt2.
+           Napisz jedną regułę CSS, która zmieni kolor tekstu
+           na zielony (green) wyłącznie elementów posiadających
+           klasę promocja2, znajdujących się wewnątrz innego
+           elementu posiadającego klasę produkt2.
+
            Pozostałe elementy mają pozostać bez zmian.
         */
 
         /* Tutaj napisz rozwiązanie zadania 2 */
 
 
+
         /* ZADANIE 3 (5 pkt)
-           Napisz jedną regułę CSS, która zmieni kolor tekstu na zielony (green) wyłącznie elementów posiadających jednocześnie klasy produkt3 i promocja3.
+           Napisz jedną regułę CSS, która zmieni kolor tekstu
+           na zielony (green) wyłącznie elementów posiadających
+           jednocześnie klasy produkt3 i promocja3.
+
            Kolejność klas w atrybucie class nie ma znaczenia.
            Pozostałe elementy mają pozostać bez zmian.
         */
 
         /* Tutaj napisz rozwiązanie zadania 3 */
 
+
+
+        /* ZADANIE 4 (5 pkt)
+           Napisz jedną regułę CSS, która zmieni kolor tekstu
+           na zielony (green) wyłącznie elementów posiadających
+           klasę promocja4, będących bezpośrednimi dziećmi
+           elementu posiadającego klasę produkt4.
+
+           Elementy znajdujące się na głębszych poziomach
+           zagnieżdżenia mają pozostać bez zmian.
+
+           Pozostałe elementy mają pozostać bez zmian.
+        */
+
+        /* Tutaj napisz rozwiązanie zadania 4 */
+
+
+        /* ZADANIE 5 (5 pkt)
+           Napisz jedną regułę CSS, która zmieni kolor tekstu
+           na zielony (green) wyłącznie elementów posiadających
+           klasę promocja5, znajdujących się bezpośrednio
+           po elemencie posiadającym klasę produkt5.
+
+           Oba elementy muszą posiadać wspólnego rodzica.
+
+           Pozostałe elementy mają pozostać bez zmian.
+        */
+
+        /* Tutaj napisz rozwiązanie zadania 5 */
+
+
     </style>
 </head>
 <body>
-    <!-- Uzupełnij wyłącznie kod CSS w miejscach oznaczonych komentarzami.
-         Nie zmieniaj kodu HTML. Za każde zadanie można otrzymać 5 pkt.
-         Maksymalna liczba punktów: 15. -->
+
+    <!-- Uzupełnij wyłącznie kod CSS w miejscach
+         oznaczonych komentarzami.
+         Nie zmieniaj kodu HTML.
+         Za każde zadanie można otrzymać 5 pkt.
+         Maksymalna liczba punktów: 25. -->
 
     <h1>Ćwiczenia – selektory CSS</h1>
 
     <h2>Zadanie 1</h2>
+
     <div class="produkt1">Laptop</div>
     <div class="promocja1">Monitor</div>
     <div class="produkt1 promocja1">Klawiatura</div>
@@ -47,9 +96,11 @@
     <hr>
 
     <h2>Zadanie 2</h2>
+
     <div class="produkt2">Laptop</div>
     <div class="promocja2">Monitor</div>
     <div class="produkt2 promocja2">Klawiatura</div>
+
     <div class="produkt2">
         <div class="promocja2">Mysz</div>
     </div>
@@ -57,12 +108,52 @@
     <hr>
 
     <h2>Zadanie 3</h2>
+
     <div class="produkt3">Laptop</div>
     <div class="promocja3">Monitor</div>
     <div class="produkt3 promocja3">Klawiatura</div>
     <div class="promocja3 produkt3">Mysz</div>
+
     <div class="produkt3">
         <div class="promocja3">Drukarka</div>
     </div>
+
+    <hr>
+
+    <h2>Zadanie 4</h2>
+
+    <div class="promocja4">Laptop</div>
+
+    <div class="produkt4">
+
+        <div class="promocja4">Monitor</div>
+
+        <div>
+            <div class="promocja4">Klawiatura</div>
+        </div>
+
+        <div class="promocja4">Mysz</div>
+
+    </div>
+
+    <div class="produkt4 promocja4">Drukarka</div>
+
+    <hr>
+
+    <h2>Zadanie 5</h2>
+
+    <div class="promocja5">Laptop</div>
+
+    <div class="produkt5">Monitor</div>
+    <div class="promocja5">Klawiatura</div>
+    <div class="promocja5">Mysz</div>
+
+    <div class="produkt5">Drukarka</div>
+    <div class="promocja5">Skaner</div>
+
+    <div class="produkt5">Tablet</div>
+    <div class="brak5">Smartfon</div>
+    <div class="promocja5">Telewizor</div>
+
 </body>
 </html>
