@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox – portal szkolny</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #233447;
+        }
+
+        header, footer {
+            background-color: #205782;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav {
+            background-color: #3278a8;
+            padding: 15px;
+            /* Zadanie 1 – uzupełnij style */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background-color: #205782;
+            padding: 10px 16px;
+            border-radius: 5px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background-color: white;
+            border: 1px solid #c8dbe8;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        section h2 {
+            margin-top: 0;
+            color: #205782;
+        }
+
+        .kafelki {
+            background-color: #e7f2fa;
+            padding: 15px;
+            /* Zadanie 2 – uzupełnij style */
+        }
+
+        .kafelek {
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+            background-color: #3278a8;
+            color: white;
+            border-radius: 6px;
+            text-align: center;
+            padding: 15px 5px;
+            font-weight: bold;
+        }
+
+        .panel {
+            height: 300px;
+            background-color: #e7f2fa;
+            border: 2px dashed #3278a8;
+            padding: 15px;
+            /* Zadanie 3 – uzupełnij style */
+        }
+
+        .panel a {
+            background-color: #205782;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        .galeria {
+            max-width: 420px;
+            height: 420px;
+            background-color: #e7f2fa;
+            border: 2px dashed #3278a8;
+            padding: 10px;
+            /* Zadanie 4 – uzupełnij style */
+        }
+
+        .zdjecie {
+            width: 75px;
+            height: 75px;
+            flex-shrink: 0;
+            background-color: #3278a8;
+            color: white;
+            text-align: center;
+            line-height: 75px;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 600px) {
+            /* Zadanie 5 – dodaj reguły dla małych ekranów */
+        }
+    </style>
+</head>
+<body>
+    <!--
+        TEMAT: Tworzenie responsywnego układu strony za pomocą Flexbox.
+
+        Uzupełnij wyłącznie kod CSS w miejscach oznaczonych komentarzami.
+        Nie zmieniaj struktury HTML ani istniejących stylów.
+        Nie korzystaj z Grid, float ani pozycjonowania absolute.
+
+        W zadaniach wykorzystaj właściwości:
+        display, flex-direction, flex-wrap, justify-content,
+        align-content, align-items oraz gap.
+    -->
+
+    <header>
+        <h1>Portal szkolny</h1>
+        <p>Aktualności, wydarzenia i informacje dla uczniów</p>
+    </header>
+
+    <!--
+        ZADANIE 1 – Menu nawigacyjne (5 pkt)
+
+        1. Ustaw element nav jako kontener Flexbox.
+        2. Rozmieść linki poziomo, obok siebie.
+        3. Wyśrodkuj wszystkie linki w poziomie.
+        4. Ustaw odstęp 15 px pomiędzy linkami.
+        5. Spraw, aby linki przechodziły do kolejnego wiersza,
+           gdy zabraknie miejsca.
+    -->
+    <nav>
+        <a href="#aktualnosci">Aktualności</a>
+        <a href="#uczen">Dla ucznia</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <main>
+        <section id="aktualnosci">
+            <h2>Aktualności szkolne</h2>
+
+            <!--
+                ZADANIE 2 – Kwadratowe kafelki (5 pkt)
+
+                1. Ustaw .kafelki jako kontener Flexbox.
+                2. Ustaw kwadraty poziomo w kolejności z kodu HTML.
+                3. Wyśrodkuj kwadraty w poziomie w każdym wierszu.
+                4. Ustaw odstęp 15 px pomiędzy kwadratami.
+                5. Gdy zabraknie miejsca w wierszu, przenieś kolejne
+                   kwadraty do następnego wiersza (bez zmiany ich rozmiaru).
+            -->
+            <div class="kafelki">
+                <div class="kafelek">Konkursy</div>
+                <div class="kafelek">Wycieczki</div>
+                <div class="kafelek">Olimpiady</div>
+                <div class="kafelek">Zawody</div>
+                <div class="kafelek">Warsztaty</div>
+                <div class="kafelek">Ogłoszenia</div>
+            </div>
+        </section>
+
+        <section id="uczen">
+            <h2>Panel ucznia</h2>
+
+            <!--
+                ZADANIE 3 – Menu pionowe (4 pkt)
+
+                1. Ustaw .panel jako kontener Flexbox.
+                2. Rozmieść linki pionowo, jeden pod drugim.
+                3. Umieść całą grupę linków przy dolnej krawędzi panelu,
+                   z zachowaniem istniejącego wewnętrznego odstępu.
+                4. Ustaw odstęp 10 px pomiędzy linkami.
+
+                Zastanów się, w którą stronę biegnie oś główna
+                po zmianie kierunku ułożenia elementów na pionowy.
+            -->
+            <div class="panel">
+                <a href="#aktualnosci">Aktualności szkolne</a>
+                <a href="#galeria">Zdjęcia z wydarzeń</a>
+                <a href="#kontakt">Kontakt ze szkołą</a>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <h2>Galeria wydarzeń</h2>
+
+            <!--
+                ZADANIE 4 – Rozmieszczenie kolumn (6 pkt)
+
+                1. Ustaw .galeria jako kontener Flexbox.
+                2. Rozmieść kwadraty pionowo, od góry do dołu.
+                3. Gdy zabraknie miejsca w kolumnie, przenieś kolejne
+                   kwadraty do następnej kolumny po prawej stronie.
+                4. Umieść elementy każdej kolumny przy jej dolnej krawędzi.
+                5. Ustaw odstęp 10 px pomiędzy elementami i kolumnami.
+                6. Rozmieść wszystkie kolumny przy lewej krawędzi galerii.
+
+                Po wykonaniu zadania sprawdź, co się zmieni, gdy:
+                - kolumny zostaną wyśrodkowane w poziomie,
+                - kolumny zostaną przesunięte do prawej krawędzi.
+
+                Na końcu przywróć ustawienie z punktu 6.
+            -->
+            <div class="galeria">
+                <div class="zdjecie">1</div>
+                <div class="zdjecie">2</div>
+                <div class="zdjecie">3</div>
+                <div class="zdjecie">4</div>
+                <div class="zdjecie">5</div>
+                <div class="zdjecie">6</div>
+                <div class="zdjecie">7</div>
+            </div>
+        </section>
+
+        <!--
+            ZADANIE 5 – Responsywność (5 pkt)
+
+            W przygotowanej regule @media (max-width: 600px) dodaj style,
+            które dla okna przeglądarki o szerokości do 600 px:
+
+            1. Zmienią kierunek ułożenia linków nav na pionowy.
+            2. Wyśrodkują linki nav w poziomie.
+            3. Zmienią kierunek ułożenia kwadratów .kafelki na pionowy.
+            4. Wyśrodkują kwadraty .kafelki w poziomie.
+            5. Zachowają kwadratowy kształt kafelków i odstępy 15 px.
+
+            Powyżej 600 px menu i kafelki mają zachować układ z zadań 1–2.
+            Sprawdź działanie strony przy szerokości 900 px i 375 px.
+
+            Łączna liczba punktów: 25.
+        -->
+    </main>
+
+    <footer id="kontakt">
+        <p>Portal szkolny – ćwiczenie Flexbox</p>
+    </footer>
+</body>
+</html>

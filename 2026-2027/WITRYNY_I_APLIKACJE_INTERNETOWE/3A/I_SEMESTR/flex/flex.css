@@ -1,15 +1,16 @@
+ 
 body {
 	display: flex;   
-	flex-direction: row; 
+	flex-direction: column; /* Oś główna */
 	flex-wrap: wrap;
-	justify-content: flex-start;  
-	align-content: flex-start;
+	justify-content: flex-end;  /* To o osi głównej */
+/*	align-content: flex-start; */
 }
 
 body > * {
 	flex-shrink: 1;
 }
-
+ 
 .box {
 	flex-basis: 20px;
 }
