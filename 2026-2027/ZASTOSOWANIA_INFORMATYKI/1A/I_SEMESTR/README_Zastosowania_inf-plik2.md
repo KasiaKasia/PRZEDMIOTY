@@ -972,4 +972,8 @@ Stanowi jeden z podstawowych elementów **cyberbezpieczeństwa**.
 * **Podpisy cyfrowe**: Weryfikacja autentyczności dokumentów lub oprogramowania.
 
 
+**Przykład – interaktywny szyfr Cezara**
+
+Wpisz wiadomość i zmień wartość klucza, aby zobaczyć, jak działa prosty algorytm szyfrujący.
+
 ![Kryptografia](img/Klucz-przesuniecie_liter.svg)
