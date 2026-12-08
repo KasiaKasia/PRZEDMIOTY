@@ -6,20 +6,20 @@
         <title>Ćwiczen`ia HTML i CSS – klasy i identyfikatory</title>
 
         <style>
-        /* .A, .B { color: green; } Wybiera wszystkie elementy posiadające klasę A lub klasę B.*/
-        .A, .B { color: green; } 
+        /* .A, .B { color: green; } Wybiera wszystkie elementy posiadające klasę A lub klasę B.
+        .A, .B { color: green; } */
 
         /*  .A .B { color: green; } Wybiera elementy B znajdujące się wewnątrz A, niezależnie od poziomu zagnieżdżenia. 
-        .A .B { color: green; }*/
+        .A .B { color: green; } */
         
         /* .A.B { color: green; } Wybiera elementy posiadające jednocześnie obie klasy.
         .A.B { color: green; }  */
         
-        /* .A > .B { color: green; } Wybiera wyłącznie bezpośrednie dzieci B elementu A. 
-        .A > .B { color: green; } */
+        /* .A > .B { color: green; } Wybiera wyłącznie bezpośrednie dzieci B elementu A.  */
+        .A > .B { color: green; }
         
-        /* .A + .B { color: green; } Wybiera element B znajdujący się bezpośrednio po elemencie A na tym samym poziomie.
-        .A + .B { color: green; } */
+        /* .A + .B { color: green; } Wybiera element B znajdujący się bezpośrednio po elemencie A na tym samym poziomie. 
+        .A + .B { color: green; }*/
         
         /*  .A ~ .B { color: green; } Wybiera wszystkie elementy B występujące po elemencie A na tym samym poziomie. 
        .A ~ .B { color: green; }*/
@@ -29,8 +29,10 @@
     <body>
         <div class="A">Laptop</div>
 
-        <div class="B">Monitor</div>
-
+        <div class="B">Monitor</div> 
+          <div class="B">Monitor</div> 
+            <div class="B">Monitor</div> 
+              <div class="B">Monitor</div> 
         <div class="A B">Klawiatura</div>
 
         <div class="B">Mysz</div>

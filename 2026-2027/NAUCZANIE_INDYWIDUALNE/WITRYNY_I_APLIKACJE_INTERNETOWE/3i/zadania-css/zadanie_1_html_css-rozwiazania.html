@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ćwiczenia HTML i CSS – klasy i identyfikatory</title>
+
+    <style>
+        /* Zadanie 1 – Kwadraty */
+        .kwadrat {
+            width: 150px;
+            height: 150px;
+            background-color: lightblue;
+            font-size: 20px;
+            border: 2px solid navy;
+            margin: 10px;
+        }
+
+        #wyrozniony {
+            background-color: orange;
+            font-size: 24px;
+        }
+
+
+        /* Zadanie 2 – Prostokąty */
+        .prostokat {
+            width: 300px;
+            height: 100px;
+            background-color: lightgreen;
+            font-size: 18px;
+            color: darkgreen;
+            border: 3px dashed green;
+            margin: 10px;
+        }
+
+        #specjalny {
+            background-color: lightpink;
+            color: black;
+            border: 4px solid red;
+        }
+
+
+        /* Zadanie 3 – Karty informacyjne */
+        .karta {
+            width: 250px;
+            height: 120px;
+            background-color: lightgray;
+            font-size: 16px;
+            border: 2px solid gray;
+            border-radius: 10px;
+            margin: 10px;
+            text-align: center;
+        }
+
+        #aktualnosci {
+            background-color: lightyellow;
+            font-weight: bold;
+        }
+
+        #kontakt {
+            background-color: navy;
+            color: white;
+            font-size: 22px;
+        }
+
+
+        /* Zadanie 4 – Karty produktów */
+        .produkt {
+            width: 280px;
+            height: 100px;
+            background-color: whitesmoke;
+            color: black;
+            font-size: 18px;
+            border: 2px solid gray;
+            border-radius: 12px;
+            margin: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .promocja {
+            background-color: lightyellow;
+            color: darkorange;
+            font-weight: bold;
+            border: 3px dashed orange;
+        }
+
+        .niedostepny {
+            background-color: lightgray;
+            color: gray;
+            text-decoration: line-through;
+            border: 2px dashed gray;
+        }
+
+        .promocja.niedostepny {
+            background-color: lightpink;
+            color: darkred;
+            border: 3px solid red;
+        }
+
+        #produkt_dnia {
+            background-color: navy;
+            color: white;
+            font-size: 24px;
+            border: 4px solid gold;
+            box-shadow: 5px 5px 10px gray;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Ćwiczenia HTML i CSS – klasy i identyfikatory</h1>
+
+    <!--
+        INSTRUKCJA:
+        Dodaj wymagane atrybuty class i id do istniejących elementów div.
+        Wszystkie style zapisz w znaczniku style w sekcji head.
+        Korzystaj z selektorów klasy (.) oraz identyfikatora (#).
+        Możesz przypisywać kilka klas do jednego elementu.
+        Nie używaj atrybutu style ani !important.
+        Nie zmieniaj tekstów w elementach div.
+    -->
+
+
+    <h2>Zadanie 1 – Kwadraty</h2>
+
+    <!--
+        1. Dodaj do wszystkich trzech poniższych elementów div
+           klasę kwadrat.
+
+        2. Za pomocą selektora klasy ustaw:
+           - szerokość i wysokość: 150px,
+           - kolor tła: lightblue,
+           - rozmiar czcionki: 20px,
+           - obramowanie: 2px solid navy,
+           - margines zewnętrzny: 10px.
+
+        3. Dodaj do drugiego kwadratu id="wyrozniony".
+
+        4. Za pomocą selektora identyfikatora zmień:
+           - kolor tła na orange,
+           - rozmiar czcionki na 24px.
+    -->
+
+    <div class="kwadrat">Kwadrat 1</div>
+    <div class="kwadrat" id="wyrozniony">Kwadrat 2</div>
+    <div class="kwadrat">Kwadrat 3</div>
+
+
+    <h2>Zadanie 2 – Prostokąty</h2>
+
+    <!--
+        1. Dodaj do wszystkich trzech poniższych elementów div
+           klasę prostokat.
+
+        2. Za pomocą selektora klasy ustaw:
+           - szerokość: 300px,
+           - wysokość: 100px,
+           - kolor tła: lightgreen,
+           - rozmiar czcionki: 18px,
+           - kolor tekstu: darkgreen,
+           - obramowanie: 3px dashed green,
+           - margines zewnętrzny: 10px.
+
+        3. Dodaj do trzeciego prostokąta id="specjalny".
+
+        4. Za pomocą selektora identyfikatora zmień:
+           - kolor tła na lightpink,
+           - kolor tekstu na black,
+           - obramowanie na 4px solid red.
+    -->
+
+    <div class="prostokat">Prostokąt 1</div>
+    <div class="prostokat">Prostokąt 2</div>
+    <div class="prostokat" id="specjalny">Prostokąt 3</div>
+
+
+    <h2>Zadanie 3 – Karty informacyjne</h2>
+
+    <!--
+        1. Dodaj do wszystkich trzech poniższych elementów div
+           klasę karta.
+
+        2. Za pomocą selektora klasy ustaw:
+           - szerokość: 250px,
+           - wysokość: 120px,
+           - kolor tła: lightgray,
+           - rozmiar czcionki: 16px,
+           - obramowanie: 2px solid gray,
+           - zaokrąglenie narożników: 10px,
+           - margines zewnętrzny: 10px,
+           - wyrównanie tekstu do środka.
+
+        3. Dodaj do pierwszej karty id="aktualnosci",
+           a do ostatniej id="kontakt".
+
+        4. Za pomocą selektora #aktualnosci ustaw:
+           - kolor tła: lightyellow,
+           - pogrubienie tekstu.
+
+        5. Za pomocą selektora #kontakt ustaw:
+           - kolor tła: navy,
+           - kolor tekstu: white,
+           - rozmiar czcionki: 22px.
+
+        6. Środkowa karta ma zachować wszystkie style klasy karta.
+    -->
+
+    <div class="karta" id="aktualnosci">Aktualności</div>
+    <div class="karta">Plan lekcji</div>
+    <div class="karta" id="kontakt">Kontakt</div>
+
+
+    <h2>Zadanie 4 – Karty produktów</h2>
+
+    <!--
+        1. Dodaj do wszystkich pięciu poniższych elementów div
+           klasę produkt.
+
+        2. Za pomocą selektora klasy produkt ustaw:
+           - szerokość: 280px,
+           - wysokość: 100px,
+           - kolor tła: whitesmoke,
+           - kolor tekstu: black,
+           - rozmiar czcionki: 18px,
+           - obramowanie: 2px solid gray,
+           - zaokrąglenie narożników: 12px,
+           - margines zewnętrzny: 15px,
+           - margines wewnętrzny: 15px,
+           - wyrównanie tekstu do środka.
+
+        3. Dodaj dodatkową klasę promocja do produktów:
+           - Laptop,
+           - Monitor.
+
+        4. Za pomocą selektora klasy promocja ustaw:
+           - kolor tła: lightyellow,
+           - kolor tekstu: darkorange,
+           - pogrubienie tekstu,
+           - obramowanie: 3px dashed orange.
+
+        5. Dodaj dodatkową klasę niedostepny do produktów:
+           - Klawiatura,
+           - Monitor.
+
+        6. Za pomocą selektora klasy niedostepny ustaw:
+           - kolor tła: lightgray,
+           - kolor tekstu: gray,
+           - przekreślenie tekstu,
+           - obramowanie: 2px dashed gray.
+
+        7. Utwórz połączony selektor dwóch klas, który będzie dotyczył wyłącznie elementów posiadających jednocześnie klasy promocja i niedostepny.
+
+           Za pomocą tego selektora ustaw:
+           - kolor tła: lightpink,
+           - kolor tekstu: darkred,
+           - obramowanie: 3px solid red.
+
+           Pozostałe właściwości obu klas powinny zostać zachowane.
+
+        8. Dodaj do produktu Laptop id="produkt_dnia".
+
+        9. Za pomocą selektora identyfikatora produkt_dnia ustaw:
+           - kolor tła: navy,
+           - kolor tekstu: white,
+           - rozmiar czcionki: 24px,
+           - obramowanie: 4px solid gold,
+           - cień elementu: 5px 5px 10px gray.
+
+        10. Produkty Mysz i Drukarka mają zachować wyłącznie style klasy produkt.
+
+        UWAGA:
+        Jeden element HTML może posiadać kilka klas jednocześnie
+        oraz jeden identyfikator.
+
+        Nie usuwaj wcześniej przypisanych klas podczas dodawania
+        kolejnych klas lub identyfikatorów.
+
+        Zwróć uwagę na kolejność deklarowania reguł CSS
+        oraz specyficzność selektorów.
+
+        Nie używaj !important ani atrybutu style.
+    -->
+
+    <div class="produkt promocja" id="produkt_dnia">Laptop</div>
+
+    <div class="produkt">Mysz</div>
+
+    <div class="produkt niedostepny">Klawiatura</div>
+
+    <div class="produkt promocja niedostepny">Monitor</div>
+
+    <div class="produkt">Drukarka</div>
+
+</body>
+</html>
