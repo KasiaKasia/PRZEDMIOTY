@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Właściwość float w CSS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+		/*
+		display: flow-root sprawia, że rodzic automatycznie dopasowuje swoją wysokość, 
+		uwzględniając elementy potomne posiadające właściwość float.
+		*/
+       .kontener {
+            border: 3px solid red;
+            background-color: lightgray;
+            /* display: flow-root; */
+        }
+
+        .lewy {
+            float: left;
+            width: 40%;
+            height: 150px;
+            background-color: lightblue;
+        }
+
+        .prawy {
+            float: right;
+            width: 40%;
+            height: 150px;
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Właściwość float z display: flow-root w CSS</h1>
+
+    <div class="kontener">
+        <div class="lewy">Blok lewy</div>
+        <div class="prawy">Blok prawy</div>
+    </div>
+
+</body>
+</html>
