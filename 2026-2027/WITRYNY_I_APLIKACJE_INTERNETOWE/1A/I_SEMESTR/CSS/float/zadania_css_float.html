@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS – zadania z float i clear</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #233344;
+            background-color: #f0f8ff;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #205782;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #205782;
+        }
+
+        .zadanie {
+            display: flow-root;
+            margin-bottom: 24px;
+            padding: 20px;
+            border: 1px solid #b9cddd;
+            border-radius: 6px;
+            background-color: white;
+        }
+
+        .ramka {
+            padding: 10px;
+            border: 1px dashed #8298ab;
+            background-color: #f6f9fc;
+        }
+
+        .zdjecie {
+            width: 140px;
+            height: 100px;
+            border: 1px solid #a6bfd3;
+            border-radius: 4px;
+        }
+
+        .panel {
+            padding: 12px;
+            background-color: #dcecf8;
+            border: 1px solid #a6bfd3;
+        }
+
+        .produkt {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #a6bfd3;
+            background-color: #dcecf8;
+        }
+
+        .pasek {
+            padding: 10px;
+            background-color: #205782;
+            color: white;
+        }
+
+        /* =========================================================
+           ZADANIE 1 – Obraz po lewej stronie (5 pkt)
+
+           W sekcji zadanie1 ustaw obraz po lewej stronie, tak aby
+           tekst akapitu opływał go z prawej strony.
+
+           1. Ustaw właściwość float o odpowiedniej wartości. (3 pkt)
+           2. Ustaw odstęp 15 px pomiędzy obrazem a tekstem
+              z prawej strony obrazu. (1 pkt)
+           3. Ustaw dolny margines obrazu na 10 px. (1 pkt)
+           Nie zmieniaj kodu HTML.
+           ========================================================= */
+
+        /* Tutaj napisz rozwiązanie zadania 1. */
+
+
+
+        /* =========================================================
+           ZADANIE 2 – Obraz po prawej stronie (5 pkt)
+
+           W sekcji zadanie2 ustaw obraz po prawej stronie, tak aby
+           tekst akapitu opływał go z lewej strony.
+
+           1. Zastosuj odpowiednią wartość właściwości float. (3 pkt)
+           2. Ustaw lewy margines obrazu na 20 px. (1 pkt)
+           3. Ustaw dolny margines obrazu na 10 px. (1 pkt)
+           Nie zmieniaj kodu HTML.
+           ========================================================= */
+
+        /* Tutaj napisz rozwiązanie zadania 2. */
+
+
+
+        /* =========================================================
+           ZADANIE 3 – Dwie kolumny portalu (10 pkt)
+
+           W sekcji zadanie3 umieść menu boczne po lewej stronie,
+           a aktualności po prawej stronie, w jednym wierszu.
+
+           1. Ustaw szerokość menu bocznego na 30%. (2 pkt)
+           2. Ustaw szerokość aktualności na 70%. (2 pkt)
+           3. Ustaw menu po lewej stronie za pomocą float. (2 pkt)
+           4. Ustaw aktualności po prawej stronie za pomocą float.
+              (2 pkt)
+           5. Zastosuj clear na elemencie z klasą stopka3, tak aby
+              znajdował się poniżej obu kolumn. (2 pkt)
+           Nie używaj Flexbox ani Grid. Nie zmieniaj kodu HTML.
+           ========================================================= */
+
+        /* Tutaj napisz rozwiązanie zadania 3. */
+
+
+
+        /* =========================================================
+           ZADANIE 4 – Katalog produktów (10 pkt)
+
+           W sekcji zadanie4 znajdują się cztery karty produktów.
+           Rozmieść je w dwóch wierszach, po dwie karty w każdym.
+
+           1. Ustaw szerokość każdej karty na 48%. (2 pkt)
+           2. Ustaw float: left dla wszystkich kart. (2 pkt)
+           3. Ustaw margines 1% ze wszystkich stron każdej karty.
+              (2 pkt)
+           4. Użyj clear: both dla trzeciej karty, aby rozpoczynała
+              nowy wiersz niezależnie od wysokości poprzednich kart.
+              (2 pkt)
+           5. Ustaw podsumowanie poniżej wszystkich kart za pomocą
+              właściwości clear. (2 pkt)
+           Nie używaj Flexbox ani Grid. Nie zmieniaj kodu HTML.
+           ========================================================= */
+
+        /* Tutaj napisz rozwiązanie zadania 4. */
+
+
+
+        /* =========================================================
+           ZADANIE 5 – Responsywny układ strony (15 pkt)
+
+           W sekcji zadanie5 utwórz układ składający się z trzech
+           kolumn: menu, treści głównej i panelu bocznego.
+
+           1. Ustaw szerokości kolumn kolejno na 20%, 55%, 25%.
+              (3 pkt)
+           2. Rozmieść wszystkie trzy kolumny w jednym wierszu
+              za pomocą float. (3 pkt)
+           3. Zastosuj clearfix na kontenerze .kolumny5 za pomocą
+              pseudoelementu ::after (content, display i clear),
+              aby obramowanie kontenera obejmowało wszystkie
+              pływające kolumny. (3 pkt)
+           4. Utwórz zapytanie medialne dla ekranów o szerokości
+              maksymalnie 700 px. Ustaw w nim float: none oraz
+              szerokość 100% dla każdej z trzech kolumn. (4 pkt)
+           5. Na małych ekranach ustaw odstęp 10 px poniżej każdej
+              kolumny. (2 pkt)
+           Nie używaj Flexbox ani Grid. Nie zmieniaj kodu HTML.
+           ========================================================= */
+
+        /* Tutaj napisz rozwiązanie zadania 5. */
+
+
+    </style>
+</head>
+<body>
+    <main>
+        <h1>CSS – float i clear</h1>
+        <p>Uzupełnij kod CSS zgodnie z poleceniami w komentarzach.
+            Nie modyfikuj przygotowanej struktury HTML ani stylów bazowych.
+            Maksymalna liczba punktów: <strong>45</strong>.</p>
+
+        <section id="zadanie1" class="zadanie">
+            <h2>Zadanie 1 – Obraz po lewej stronie</h2>
+            <img class="zdjecie obraz1" alt="Ilustracja gór" width="140" height="100"
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 100'%3E%3Crect width='140' height='100' fill='%23cce6fa'/%3E%3Ccircle cx='108' cy='22' r='11' fill='%23ffcb65'/%3E%3Cpath d='M0 100 L45 25 L90 100Z' fill='%234b7a89'/%3E%3Cpath d='M47 100 L98 38 L140 100Z' fill='%2375a49d'/%3E%3Cpath d='M34 43 L45 25 L56 43Z' fill='white'/%3E%3C/svg%3E">
+            <p>Szkolne koło turystyczne organizuje wycieczkę w góry. Uczniowie będą poznawać przyrodę, zwiedzać okoliczne miejscowości i uczestniczyć w zajęciach terenowych. Podczas wyjazdu zaplanowano również warsztaty fotograficzne oraz wspólne przygotowanie relacji z podróży. Każdy uczestnik powinien zabrać wygodne obuwie, odpowiednią odzież i prowiant. Szczegółowy harmonogram zostanie udostępniony na stronie szkoły. Opiekunowie przypominają również o konieczności dostarczenia zgody rodziców przed wyjazdem.</p>
+        </section>
+
+        <section id="zadanie2" class="zadanie">
+            <h2>Zadanie 2 – Obraz po prawej stronie</h2>
+            <img class="zdjecie obraz2" alt="Ilustracja komputera" width="140" height="100"
+                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 100'%3E%3Crect width='140' height='100' fill='%23e4eff8'/%3E%3Crect x='25' y='15' width='90' height='58' rx='5' fill='%23205782'/%3E%3Crect x='31' y='21' width='78' height='46' fill='%23a8d7f0'/%3E%3Cpath d='M59 34 L49 44 L59 54 M81 34 L91 44 L81 54 M74 32 L66 56' stroke='%23205782' stroke-width='3' fill='none'/%3E%3Cpath d='M64 73 H76 V83 H94 V88 H46 V83 H64Z' fill='%23205782'/%3E%3C/svg%3E">
+            <p>W szkolnej pracowni informatycznej odbywają się warsztaty tworzenia stron internetowych. Uczniowie poznają język HTML, arkusze stylów CSS oraz podstawy JavaScript. Podczas zajęć przygotowują własne projekty, uczą się planować układ strony i testują działanie witryn w różnych przeglądarkach. Na zakończenie warsztatów każdy uczestnik zaprezentuje swoją stronę internetową. Najciekawsze projekty zostaną wykorzystane podczas szkolnego dnia otwartego. Do udziału zapraszamy wszystkich zainteresowanych programowaniem.</p>
+        </section>
+
+        <section id="zadanie3" class="zadanie">
+            <h2>Zadanie 3 – Dwie kolumny portalu</h2>
+            <div class="ramka">
+                <nav class="panel menu3">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li>Strona główna</li>
+                        <li>Aktualności</li>
+                        <li>Kontakt</li>
+                    </ul>
+                </nav>
+                <article class="panel tresc3">
+                    <h3>Aktualności</h3>
+                    <p>Rozpoczęły się zapisy na szkolny konkurs programistyczny.</p>
+                    <p>Uczestnicy będą rozwiązywać zadania z HTML, CSS i JavaScript.</p>
+                    <p>Zgłoszenia przyjmujemy w pracowni informatycznej.</p>
+                </article>
+                <footer class="pasek stopka3">Portal szkolny – stopka</footer>
+            </div>
+        </section>
+
+        <section id="zadanie4" class="zadanie">
+            <h2>Zadanie 4 – Katalog produktów</h2>
+            <div class="ramka">
+                <article class="produkt produkt1">
+                    <h3>Laptop</h3>
+                    <p>3500 zł</p>
+                    <p>16 GB RAM, dysk SSD 512 GB.</p>
+                </article>
+                <article class="produkt produkt2">
+                    <h3>Mysz</h3>
+                    <p>80 zł</p>
+                </article>
+                <article class="produkt produkt3">
+                    <h3>Klawiatura</h3>
+                    <p>150 zł</p>
+                </article>
+                <article class="produkt produkt4">
+                    <h3>Monitor</h3>
+                    <p>900 zł</p>
+                    <p>Przekątna 27 cali, rozdzielczość Full HD.</p>
+                </article>
+                <footer class="pasek podsumowanie4">Liczba produktów: 4</footer>
+            </div>
+        </section>
+
+        <section id="zadanie5" class="zadanie">
+            <h2>Zadanie 5 – Responsywny układ strony</h2>
+            <header class="pasek">Portal informatyczny</header>
+            <div class="ramka kolumny5">
+                <nav class="panel menu5">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </nav>
+                <article class="panel tresc5">
+                    <h3>Treść główna</h3>
+                    <p>Na dzisiejszych zajęciach poznajemy właściwość float oraz sposoby rozmieszczania elementów na stronie internetowej.</p>
+                    <p>Sprawdź, jak układ zachowuje się po zmniejszeniu szerokości okna przeglądarki.</p>
+                </article>
+                <aside class="panel boczny5">
+                    <h3>Informacje</h3>
+                    <p>Temat: CSS float</p>
+                    <p>Ćwiczenia praktyczne</p>
+                </aside>
+            </div>
+            <footer class="pasek">Portal informatyczny – stopka</footer>
+        </section>
+    </main>
+</body>
+</html>
