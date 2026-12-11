@@ -1,26 +1,30 @@
-# Selektory CSS – ćwiczenia praktyczne
+# Selektory CSS – zadania praktyczne i analityczne
 
-## Zadanie 1. Kolejność klas w HTML a kolejność reguł w CSS
+**Łączna liczba punktów: 40 pkt + 10 pkt za zadanie dodatkowe.**
+
+## Zasady pracy
+
+- Część praktyczna: samodzielnie napisz lub zmodyfikuj kod HTML i CSS zgodnie z poleceniami. Możesz sprawdzić efekt w przeglądarce.
+- Część analityczna: przeanalizuj kod i zapisz odpowiedzi samodzielnie, bez uruchamiania kodu w przeglądarce, edytorze lub narzędziach deweloperskich.
+- W uzasadnieniach uwzględnij dopasowanie selektorów, ich specyficzność oraz kolejność reguł CSS.
+
+## Zadanie 1. Kolejność klas w HTML a kolejność reguł w CSS (10 pkt)
+
+### Część I – praktyczna (5 pkt)
 
 Dany jest następujący kod HTML:
 
 ```html
-<h1>Zadanie 1</h1>
-
-<div class="produkt1">lenovo</div>
-<div class="produkt1 promocja1">monitor</div>
-<div class="promocja1 produkt1">monitor</div>
-<div class="produkt1 produkt_dnia1">myszka</div>
-<div class="produkt1 brak1">klawiatura</div>
+<div class="produkt1">Lenovo</div>
+<div class="produkt1 promocja1">Monitor 1</div>
+<div class="promocja1 produkt1">Monitor 2</div>
+<div class="produkt1 produkt_dnia1">Myszka</div>
+<div class="produkt1 brak1">Klawiatura</div>
 ```
 
 Oraz kod CSS:
 
 ```css
-.produkt1 {
-    color: red;
-}
-
 .promocja1 {
     color: green;
 }
@@ -32,166 +36,69 @@ Oraz kod CSS:
 .brak1 {
     color: blue;
 }
+
+.produkt1 {
+    color: red;
+}
 ```
 
-### Część 1. Analiza kodu
+**Polecenia:**
 
-1. Uruchom stronę w przeglądarce.
-2. Zapisz w tabeli kolory poszczególnych produktów.
-3. Porównaj kolor pierwszego i drugiego monitora.
+1. Zmień wyłącznie kolejność istniejących reguł CSS, aby uzyskać poniższy efekt:
 
-| **Produkt** | **Klasy CSS**            | **Kolor tekstu** |
-| :---------: | :----------------------: | :--------------: |
-| Lenovo      | `produkt1`               | ................ |
-| Monitor 1   | `produkt1 promocja1`     | ................ |
-| Monitor 2   | `promocja1 produkt1`     | ................ |
-| Myszka      | `produkt1 produkt_dnia1` | ................ |
-| Klawiatura  | `produkt1 brak1`         | ................ |
+   | Produkt    | Oczekiwany kolor |
+   |------------|------------------|
+   | Lenovo     | Czerwony         |
+   | Monitor 1  | Zielony          |
+   | Monitor 2  | Zielony          |
+   | Myszka     | Pomarańczowy     |
+   | Klawiatura | Niebieski        |
 
-**Odpowiedz na pytania:**
+2. Dodaj do kodu HTML element wyświetlający napis „Tablet”, posiadający klasy `produkt1`, `promocja1` oraz `brak1`.
+3. Ustaw kolejność reguł CSS w taki sposób, aby tablet był niebieski, a kolory pozostałych produktów nie uległy zmianie.
 
-- Czy oba monitory mają taki sam kolor?
-- Czy kolejność klas w atrybucie `class` w HTML wpływa na kolor tekstu?
-- Dlaczego wszystkie produkty nie są czerwone, skoro posiadają klasę `produkt1`?
+**Nie wolno:** zmieniać istniejących klas HTML, dodawać nowych reguł CSS ani korzystać z `!important`.
 
-### Część 2. Zmiana kolejności klas w HTML
+### Część II – analiza kodu (5 pkt)
 
-Zmień kolejność klas w dwóch poniższych elementach:
+Przeanalizuj poniższy kod bez uruchamiania go w przeglądarce.
 
 ```html
-<div class="produkt1 produkt_dnia1">myszka</div>
-<div class="produkt1 brak1">klawiatura</div>
+<p class="aktywny wazny">Komunikat 1</p>
+<p class="wazny aktywny">Komunikat 2</p>
+<p class="aktywny">Komunikat 3</p>
+<p class="aktywny wazny pilny">Komunikat 4</p>
 ```
-
-Na:
-
-```html
-<div class="produkt_dnia1 produkt1">myszka</div>
-<div class="brak1 produkt1">klawiatura</div>
-```
-
-Zapisz plik i odśwież stronę w przeglądarce.
-
-**Odpowiedz na pytania:**
-
-- Czy kolor myszki uległ zmianie?
-- Czy kolor klawiatury uległ zmianie?
-- Jaki wniosek można wyciągnąć z przeprowadzonego doświadczenia?
-
-### Część 3. Zmiana kolejności reguł w CSS
-
-Nie zmieniaj kodu HTML. Przenieś regułę `.produkt1` na koniec kodu CSS, aby otrzymać następującą kolejność:
 
 ```css
-.promocja1 {
-    color: green;
-}
-
-.produkt_dnia1 {
+.pilny {
     color: orange;
 }
 
-.brak1 {
+.aktywny {
     color: blue;
 }
 
-.produkt1 {
+.wazny {
     color: red;
 }
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
+**Polecenia:**
 
-Uzupełnij tabelę:
-
-| **Produkt** | **Kolor przed zmianą CSS** | **Kolor po zmianie CSS** |
-| :---------: | :------------------------: | :----------------------: |
-| Lenovo      | .......................... | ........................ |
-| Monitor 1   | .......................... | ........................ |
-| Monitor 2   | .......................... | ........................ |
-| Myszka      | .......................... | ........................ |
-| Klawiatura  | .......................... | ........................ |
-
-**Odpowiedz na pytania:**
-
-- Czy kolory produktów uległy zmianie?
-- Dlaczego wszystkie produkty mają teraz taki sam kolor?
-- Która reguła CSS nadpisała pozostałe kolory?
-
-### Część 4. Wnioski
-
-Na podstawie przeprowadzonych doświadczeń uzupełnij poniższe zdania:
-
-1. Kolejność klas w atrybucie `class` w HTML ................................................
-2. Kolejność reguł w kodzie CSS ................................................
-3. Jeżeli selektory mają jednakową specyficzność i jednakowy priorytet, pierwszeństwo ma reguła CSS zapisana ................................................
-4. Mechanizm rozstrzygania, które deklaracje CSS zostaną zastosowane, nazywamy ................................................
+1. Podaj kolor każdego z czterech komunikatów.
+2. Uzasadnij, czy pierwsze dwa komunikaty będą miały taki sam kolor.
+3. Wyjaśnij, dlaczego posiadanie klasy `pilny` nie musi oznaczać wyświetlenia tekstu w kolorze pomarańczowym.
+4. Zapisz nową kolejność reguł CSS, aby czwarty komunikat był pomarańczowy, a pozostałe nie zmieniły kolorów.
+5. Wyjaśnij, kiedy kolejność reguł CSS decyduje o zastosowanym stylu.
 
 ---
 
-## Zadanie 2. Grupowanie selektorów CSS – przecinek (LUB)
+## Zadanie 2. Grupowanie selektorów CSS – przecinek (10 pkt)
 
-Dany jest następujący kod HTML:
+### Część I – praktyczna (5 pkt)
 
-```html
-<h1>Zadanie 2</h1>
-
-<div class="produkt2">lenovo</div>
-<div class="produkt2 promocja2">monitor</div>
-<div class="promocja2 produkt2">monitor</div>
-<div class="produkt2 produkt_dnia2">myszka</div>
-<div class="produkt2 brak2">klawiatura</div>
-<hr>
-```
-
-Oraz kod CSS:
-
-```css
-.produkt2 {
-    color: red;
-}
-
-.promocja2 {
-    color: purple;
-}
-
-.produkt2, .promocja2 {
-    color: green;
-}
-
-.produkt_dnia2 {
-    color: orange;
-}
-
-.brak2 {
-    color: blue;
-}
-```
-
-### Część 1. Analiza kodu
-
-1. Uruchom stronę w przeglądarce.
-2. Zapisz w tabeli kolory poszczególnych produktów.
-3. Zwróć szczególną uwagę na działanie selektorów oddzielonych przecinkiem.
-
-| **Produkt** | **Klasy CSS**        | **Kolor tekstu** |
-| :---------: | :------------------: | :--------------: |
-| Lenovo      | `produkt2`           | ................ |
-| Monitor 1   | `produkt2 promocja2` | ................ |
-| Monitor 2   | `promocja2 produkt2` | ................ |
-| Myszka      | `produkt2 produkt_dnia2` | ................ |
-| Klawiatura  | `produkt2 brak2`     | ................ |
-
-**Odpowiedz na pytania:**
-
-- Dlaczego Lenovo jest zielone, mimo że nie posiada klasy `promocja2`?
-- Dlaczego oba monitory są zielone?
-- Dlaczego myszka i klawiatura nie są zielone, mimo że posiadają klasę `produkt2`?
-- Czy kolejność klas w atrybucie `class` w HTML ma znaczenie?
-
-### Część 2. Sprawdzenie działania przecinka w selektorach CSS
-
-Dodaj do kodu HTML cztery nowe elementy:
+Dany jest kod HTML:
 
 ```html
 <div class="produkt2">Laptop</div>
@@ -200,55 +107,22 @@ Dodaj do kodu HTML cztery nowe elementy:
 
 <div class="produkt2 promocja2">Tablet</div>
 
+<div class="produkt2 brak2">Monitor</div>
+
+<div class="promocja2 brak2">Skaner</div>
+
 <div>Telefon</div>
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
-
-Uzupełnij tabelę:
-
-| **Produkt** | **Kolor tekstu** | Czy pasuje do selektora `.produkt2, .promocja2`? |
-| :---------: | :--------------: | :----------------------------------------------: |
-| Laptop      | ................ | TAK / NIE |
-| Drukarka    | ................ | TAK / NIE |
-| Tablet      | ................ | TAK / NIE |
-| Telefon     | ................ | TAK / NIE |
-
-**Odpowiedz na pytania:**
-
-- Czy element musi posiadać obie klasy, aby otrzymać kolor zielony?
-- Czy wystarczy, że element posiada tylko jedną z wymienionych klas?
-- Co oznacza przecinek pomiędzy selektorami CSS?
-
-### Część 3. Zmiana kolejności reguł w CSS
-
-Nie zmieniaj kodu HTML.
-
-Przenieś regułę:
+Oraz kod CSS:
 
 ```css
-.produkt2, .promocja2 {
-    color: green;
-}
-```
-
-na początek drugiej grupy stylów, aby otrzymać następujący kod CSS:
-
-```css
-.produkt2, .promocja2 {
-    color: green;
-}
-
 .produkt2 {
     color: red;
 }
 
 .promocja2 {
     color: purple;
-}
-
-.produkt_dnia2 {
-    color: orange;
 }
 
 .brak2 {
@@ -256,141 +130,78 @@ na początek drugiej grupy stylów, aby otrzymać następujący kod CSS:
 }
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
+**Polecenia:**
 
-Uzupełnij tabelę:
+1. Dodaj dokładnie jedną regułę CSS, która pozwoli uzyskać poniższy efekt:
 
-| **Produkt** | **Kolor przed zmianą CSS** | **Kolor po zmianie CSS** |
-| :---------: | :------------------------: | :----------------------: |
-| Lenovo      | .......................... | ........................ |
-| Monitor 1   | .......................... | ........................ |
-| Monitor 2   | .......................... | ........................ |
-| Myszka      | .......................... | ........................ |
-| Klawiatura  | .......................... | ........................ |
-| Laptop      | .......................... | ........................ |
-| Drukarka    | .......................... | ........................ |
-| Tablet      | .......................... | ........................ |
-| Telefon     | .......................... | ........................ |
+   | Produkt   | Oczekiwany wygląd |
+   |-----------|-------------------|
+   | Laptop    | Zielony           |
+   | Drukarka  | Zielony           |
+   | Tablet    | Zielony           |
+   | Monitor   | Niebieski         |
+   | Skaner    | Niebieski         |
+   | Telefon   | Bez zmian         |
 
-**Odpowiedz na pytania:**
+2. Samodzielnie zdecyduj, w którym miejscu kodu CSS należy umieścić nową regułę.
+3. Dodaj do kodu HTML dwa nowe produkty:
+   - Telewizor – posiadający tylko jedną klasę i wyświetlany w kolorze zielonym.
+   - Klawiatura – posiadającą dwie klasy i wyświetlaną w kolorze niebieskim.
 
-- Czy kolory produktów uległy zmianie?
-- Dlaczego Lenovo zmieniło kolor?
-- Dlaczego oba monitory zmieniły kolor?
-- Czy zastosowanie przecinka pomiędzy selektorami zwiększa ich specyficzność?
-- Dlaczego późniejsze reguły CSS nadpisały kolor zielony?
+Nie wolno modyfikować istniejących reguł CSS ani dodawać kolejnych reguł.
 
-### Część 4. Zastąpienie grupowania selektorów
+### Część II – analiza kodu (5 pkt)
 
-Przywróć początkową kolejność reguł CSS.
-
-Następnie zastąp zapis:
-
-```css
-.produkt2, .promocja2 {
-    color: green;
-}
-```
-
-następującymi dwiema regułami:
-
-```css
-.produkt2 {
-    color: green;
-}
-
-.promocja2 {
-    color: green;
-}
-```
-
-Zapisz plik i odśwież stronę.
-
-**Odpowiedz na pytania:**
-
-- Czy wygląd strony uległ zmianie?
-- Czy oba sposoby zapisu dają taki sam rezultat?
-- Jaką zaletę ma grupowanie selektorów za pomocą przecinka?
-
-### Część 5. Wnioski
-
-Na podstawie przeprowadzonych doświadczeń uzupełnij poniższe zdania:
-
-1. Przecinek pomiędzy selektorami CSS oznacza ................................................
-2. Aby selektor z przecinkiem pasował do elementu, element musi posiadać ................................................
-3. Grupowanie selektorów pozwala na ................................................
-4. Specyficzność selektorów oddzielonych przecinkiem obliczana jest ................................................
-5. Przy jednakowej specyficzności i jednakowym priorytecie pierwszeństwo ma reguła CSS zapisana ................................................
-
----
-
-## Zadanie 3. Selektor potomka CSS – spacja
-
-Dany jest następujący kod HTML:
+Dany jest kod:
 
 ```html
-<h1>Zadanie 3</h1>
-
-<div class="produkt3">lenovo</div>
-<div class="produkt3 promocja3">monitor</div>
-<div class="promocja3 produkt3">monitor</div>
-<div class="produkt3 produkt_dnia3">myszka</div>
-<div class="produkt3 brak3">klawiatura</div>
-
-<div class="produkt3">
-    <div class="promocja3">monitor</div>
-</div>
+<p class="a">Element 1</p>
+<p class="b">Element 2</p>
+<p class="a b">Element 3</p>
+<p class="b c">Element 4</p>
+<p class="c">Element 5</p>
+<p>Element 6</p>
 ```
 
-Oraz kod CSS:
-
 ```css
-.produkt3 {
+.a, .b {
+    color: green;
+}
+
+.b {
     color: red;
 }
 
-.promocja3 {
-    color: purple;
-}
-
-.produkt3 .promocja3 {
-    color: green;
-}
-
-.produkt_dnia3 {
-    color: orange;
-}
-
-.brak3 {
+.c {
     color: blue;
 }
 ```
 
-### Część 1. Analiza kodu
+**Polecenia:**
 
-1. Uruchom stronę w przeglądarce.
-2. Zapisz w tabeli kolory poszczególnych produktów.
-3. Zwróć szczególną uwagę na kolory trzech monitorów oraz działanie selektorów oddzielonych spacją.
+1. Uzupełnij tabelę bez uruchamiania kodu.
 
-| **Produkt** | **Klasy CSS**        | **Kolor tekstu** |
-| :---------: | :------------------: | :--------------: |
-| Lenovo      | `produkt3`           | ................ |
-| Monitor 1   | `produkt3 promocja3` | ................ |
-| Monitor 2   | `promocja3 produkt3` | ................ |
-| Myszka      | `produkt3 produkt_dnia3`    | ................ |
-| Klawiatura  | `produkt3 brak3`            | ................ |
-| Monitor 3   | Zagnieżdżone elementy `div` | ................ |
+   | Element   | Czy pasuje do selektora `.a, .b`? | Ostateczny kolor |
+   |-----------|-----------------------------------|-----------------|
+   | Element 1 | ................................. | ............... |
+   | Element 2 | ............... ................. | ............... |
+   | Element 3 | ............... ................. | ............... |
+   | Element 4 | ............... ................. | ............... |
+   | Element 5 | ............... ................. | ............... |
+   | Element 6 | ............... ................. | ............... |
 
-**Odpowiedz na pytania:**
+2. Wyjaśnij, dlaczego element może pasować do selektora `.a, .b`, ale nie otrzymać zielonego koloru.
+3. Zapisz regułę `.a, .b` w postaci dwóch oddzielnych reguł CSS, zachowując jej działanie.
+4. Czy zapisanie dwóch selektorów po przecinku zwiększa ich specyficzność? Uzasadnij odpowiedź.
+5. Podaj specyficzność każdego selektora w przedstawionym kodzie CSS.
 
-- Czy wszystkie trzy monitory mają taki sam kolor?
-- Dlaczego pierwsze dwa monitory nie są zielone, mimo że posiadają obie klasy?
-- Dlaczego trzeci monitor jest zielony?
-- Czym różni się struktura HTML trzeciego monitora od struktury dwóch pozostałych?
+---
 
-### Część 2. Sprawdzenie działania spacji pomiędzy selektorami CSS
+## Zadanie 3. Selektor potomka CSS – spacja (10 pkt)
 
-Dodaj do kodu HTML następujące elementy:
+### Część I – praktyczna (5 pkt)
+
+Dany jest następujący kod HTML:
 
 ```html
 <div class="produkt3">Laptop</div>
@@ -400,38 +211,9 @@ Dodaj do kodu HTML następujące elementy:
 <div class="produkt3 promocja3">Tablet</div>
 
 <div class="produkt3">
-    <div class="promocja3">Telefon</div>
+    <p class="promocja3">Monitor</p>
 </div>
 
-<div class="promocja3">
-    <div class="produkt3">Skaner</div>
-</div>
-```
-
-Zapisz plik i odśwież stronę w przeglądarce.
-
-Uzupełnij tabelę:
-
-| **Produkt**   | **Kolor tekstu** | Czy pasuje do selektora `.produkt3 .promocja3`? |
-| :-----------: | :--------------: | :---------------------------------------------: |
-| Laptop        | ................ | TAK / NIE |
-| Drukarka      | ................ | TAK / NIE |
-| Tablet        | ................ | TAK / NIE |
-| Telefon       | ................ | TAK / NIE |
-| Skaner        | ................ | TAK / NIE |
-
-**Odpowiedz na pytania:**
-
-- Czy wystarczy, że element posiada obie klasy jednocześnie?
-- Czy kolejność zagnieżdżenia elementów HTML ma znaczenie?
-- Dlaczego telefon i skaner mają różne kolory?
-- Co oznacza spacja pomiędzy selektorami CSS?
-
-### Część 3. Sprawdzenie wielopoziomowego zagnieżdżenia elementów
-
-Dodaj do kodu HTML następujący fragment:
-
-```html
 <div class="produkt3">
     <section>
         <article>
@@ -439,35 +221,16 @@ Dodaj do kodu HTML następujący fragment:
         </article>
     </section>
 </div>
+
+<div class="promocja3">
+    <p class="produkt3">Skaner</p>
+</div>
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
-
-**Odpowiedz na pytania:**
-
-- Jaki kolor otrzymał telewizor?
-- Czy element z klasą `promocja3` znajduje się bezpośrednio wewnątrz elementu z klasą `produkt3`?
-- Czy selektor potomka działa również przy wielopoziomowym zagnieżdżeniu elementów?
-- Czy pomiędzy elementami mogą znajdować się inne znaczniki HTML?
-
-### Część 4. Zmiana kolejności reguł w CSS
-
-Nie zmieniaj kodu HTML.
-
-Przenieś regułę:
+Oraz kod CSS:
 
 ```css
-.produkt3 .promocja3 {
-    color: green;
-}
-```
-
-na początek trzeciej grupy stylów, aby otrzymać następujący kod:
-
-```css
-.produkt3 .promocja3 {
-    color: green;
-}
+/* Tutaj dodaj nową regułę CSS */
 
 .produkt3 {
     color: red;
@@ -476,186 +239,103 @@ na początek trzeciej grupy stylów, aby otrzymać następujący kod:
 .promocja3 {
     color: purple;
 }
-
-.produkt_dnia3 {
-    color: orange;
-}
-
-.brak3 {
-    color: blue;
-}
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
+**Polecenia:**
 
-Uzupełnij tabelę:
+1. Dodaj dokładnie jedną regułę CSS na początku kodu, która zmieni kolor wyłącznie monitora i telewizora na zielony.
+2. Pozostałe produkty mają zachować dotychczasowe kolory.
+3. Samodzielnie utwórz fragment kodu HTML wyświetlający napis „Klawiatura” w kolorze zielonym. Wykorzystaj co najmniej trzy poziomy zagnieżdżenia elementów HTML.
+4. Utwórz element wyświetlający napis „Telefon”, który będzie posiadał obie klasy, ale nie będzie zielony.
 
-| **Produkt** | **Kolor przed zmianą CSS** | **Kolor po zmianie CSS** |
-| :---------: | :------------------------: | :----------------------: |
-| Lenovo      | .......................... | ........................ |
-| Monitor 1   | .......................... | ........................ |
-| Monitor 2   | .......................... | ........................ |
-| Monitor 3   | .......................... | ........................ |
-| Myszka      | .......................... | ........................ |
-| Klawiatura  | .......................... | ........................ |
-| Laptop      | .......................... | ........................ |
-| Drukarka    | .......................... | ........................ |
-| Tablet      | .......................... | ........................ |
-| Telefon     | .......................... | ........................ |
-| Skaner      | .......................... | ........................ |
-| Telewizor   | .......................... | ........................ |
+Nie wolno dodawać innych reguł CSS, nowych klas ani identyfikatorów.
 
-**Odpowiedz na pytania:**
+### Część II – analiza kodu (5 pkt)
 
-- Czy kolory produktów uległy zmianie?
-- Dlaczego trzeci monitor nadal jest zielony?
-- Dlaczego później zapisana reguła `.promocja3` nie nadpisała koloru zielonego trzeciego monitora?
-- Który selektor ma większą specyficzność: `.promocja3` czy `.produkt3 .promocja3`?
-
-### Część 5. Porównanie specyficzności selektorów
-
-Uzupełnij tabelę:
-
-| **Selektor CSS**        | **Liczba selektorów klas** | **Specyficzność** |
-| :---------------------: | :------------------------: | :---------------: |
-| `.produkt3`             | .......................... | ................. |
-| `.promocja3`            | .......................... | ................. |
-| `.produkt3, .promocja3` | .......................... | ................. |
-| `.produkt3 .promocja3`  | .......................... | ................. |
-
-### Część 6. Wnioski
-
-Na podstawie przeprowadzonych doświadczeń uzupełnij poniższe zdania:
-
-1. Spacja pomiędzy selektorami CSS oznacza ................................................
-2. Selektor `.produkt3 .promocja3` wybiera elementy posiadające klasę ................................................ znajdujące się wewnątrz elementów posiadających klasę ................................................
-3. Element potomny musi / nie musi znajdować się bezpośrednio wewnątrz elementu nadrzędnego.
-4. Kolejność zagnieżdżenia elementów HTML ................................................
-5. Specyficzność selektora potomka składającego się z dwóch selektorów klas wynosi ................................................
-6. Jeżeli selektory mają różną specyficzność i jednakowy priorytet w pozostałych aspektach kaskady, wygrywa selektor ................................................
-
----
-
-## Zadanie 4. Łączenie selektorów klas CSS – bez spacji (AND)
-
-Dany jest następujący kod HTML:
+Przeanalizuj poniższy kod bez uruchamiania go w przeglądarce:
 
 ```html
-<h1>Zadanie 4</h1>
+<div class="sklep">
 
-<div class="produkt4">lenovo</div>
-<div class="produkt4 promocja4">monitor</div>
-<div class="promocja4 produkt4">monitor</div>
-<div class="produkt4 produkt_dnia4">myszka</div>
-<div class="produkt4 brak4">klawiatura</div>
+    <p class="oferta">Produkt 1</p>
 
-<div class="produkt4">
-    <div class="promocja4">monitor</div>
+    <section>
+        <p class="oferta">Produkt 2</p>
+    </section>
+
+    <div>
+        <article>
+            <p class="oferta">Produkt 3</p>
+        </article>
+    </div>
+
 </div>
+
+<p class="sklep oferta">Produkt 4</p>
+
+<p class="oferta">Produkt 5</p>
 ```
 
-Oraz kod CSS:
-
 ```css
-.produkt4 {
-    color: red;
-}
-
-.promocja4 {
-    color: purple;
-}
-
-.produkt4.promocja4 {
+.sklep .oferta {
     color: green;
 }
 
-.produkt_dnia4 {
-    color: orange;
+.sklep {
+    color: red;
 }
 
-.brak4 {
+.oferta {
     color: blue;
 }
 ```
 
-### Część 1. Analiza kodu
+**Polecenia:**
 
-1. Uruchom stronę w przeglądarce.
-2. Zapisz w tabeli kolory poszczególnych produktów.
-3. Zwróć szczególną uwagę na kolory trzech monitorów oraz działanie selektorów klas zapisanych bez spacji i przecinka.
+1. Wskaż wszystkie produkty pasujące do selektora `.sklep .oferta`.
+2. Podaj ostateczny kolor każdego produktu.
+3. Wyjaśnij, dlaczego umieszczenie reguły `.oferta` na końcu kodu CSS nie powoduje zmiany wszystkich produktów na kolor niebieski.
+4. Podaj specyficzność selektorów:
 
-| **Produkt** | **Klasy CSS**            | **Kolor tekstu** |
-| :---------: | :----------------------: | :--------------: |
-| Lenovo      | `produkt4`               | ................ |
-| Monitor 1   | `produkt4 promocja4`     | ................ |
-| Monitor 2   | `promocja4 produkt4`     | ................ |
-| Myszka      | `produkt4 produkt_dnia4` | ................ |
-| Klawiatura  | `produkt4 brak4`         | ................ |
-| Monitor 3   | Zagnieżdżone elementy `div` | ................ |
+   | Selektor                        | Specyficzność    |
+   |---------------------------------|------------------|
+   | `.sklep`                        | ................ |
+   | `.oferta`                       | ................ |
+   | `.sklep .oferta`                | ................ |
+   | `.sklep, .oferta` – każda gałąź | ................ |
 
-**Odpowiedz na pytania:**
+5. Zapisz własny fragment kodu HTML zawierający klasy `sklep` i `oferta`, w którym element z klasą `oferta` nie będzie pasował do selektora `.sklep .oferta`.
 
-- Dlaczego pierwsze dwa monitory są zielone?
-- Dlaczego trzeci monitor nie jest zielony?
-- Czy kolejność klas w atrybucie `class` w HTML ma znaczenie?
-- Czy wystarczy, że element posiada tylko jedną z klas, aby selektor `.produkt4.promocja4` do niego pasował?
+---
 
-### Część 2. Sprawdzenie działania selektorów klas zapisanych bez spacji
+## Zadanie 4. Łączenie selektorów klas – zapis bez spacji (10 pkt)
 
-Dodaj do kodu HTML następujące elementy:
+### Część I – praktyczna (5 pkt)
+
+Dany jest następujący kod HTML:
 
 ```html
 <div class="produkt4">Laptop</div>
 
 <div class="promocja4">Drukarka</div>
 
-<div class="produkt4 promocja4">Tablet</div>
+<div class="produkt4 promocja4">Monitor</div>
 
-<div class="promocja4 produkt4">Telefon</div>
+<div class="promocja4 produkt4">Tablet</div>
+
+<div class="produkt4 promocja4 brak4">Telewizor</div>
 
 <div class="produkt4">
-    <div class="promocja4">Skaner</div>
+    <p class="promocja4">Skaner</p>
 </div>
+
+<div class="produkt4 brak4">Klawiatura</div>
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
-
-Uzupełnij tabelę:
-
-| **Produkt** | **Kolor tekstu** | Czy pasuje do selektora `.produkt4.promocja4`? |
-| :---------: | :--------------: | :---: |
-| Laptop      | ................ | TAK / NIE |
-| Drukarka    | ................ | TAK / NIE |
-| Tablet      | ................ | TAK / NIE |
-| Telefon     | ................ | TAK / NIE |
-| Skaner      | ................ | TAK / NIE |
-
-**Odpowiedz na pytania:**
-
-- Czy element musi posiadać obie klasy jednocześnie?
-- Czy obie klasy muszą znajdować się na tym samym elemencie HTML?
-- Dlaczego tablet i telefon mają taki sam kolor?
-- Dlaczego skaner nie otrzymał koloru zielonego?
-- Co oznacza zapis selektorów klas bez spacji i przecinka?
-
-### Część 3. Zmiana kolejności reguł w CSS
-
-Nie zmieniaj kodu HTML.
-
-Przenieś regułę:
+Oraz kod CSS:
 
 ```css
-.produkt4.promocja4 {
-    color: green;
-}
-```
-
-na początek czwartej grupy stylów, aby otrzymać następujący kod:
-
-```css
-.produkt4.promocja4 {
-    color: green;
-}
+/* Tutaj dodaj dwie nowe reguły CSS */
 
 .produkt4 {
     color: red;
@@ -665,108 +345,143 @@ na początek czwartej grupy stylów, aby otrzymać następujący kod:
     color: purple;
 }
 
-.produkt_dnia4 {
-    color: orange;
-}
-
 .brak4 {
     color: blue;
 }
 ```
 
-Zapisz plik i odśwież stronę w przeglądarce.
+**Polecenia:**
 
-Uzupełnij tabelę:
+1. Dodaj dokładnie dwie reguły CSS na początku kodu, aby uzyskać następujący efekt:
 
-| **Produkt** | **Kolor przed zmianą CSS** | **Kolor po zmianie CSS** |
-| :--------: | :-------------------------: | :--------------: |
-| Lenovo     | ........................... | ................ |
-| Monitor 1  | ........................... | ................ |
-| Monitor 2  | ........................... | ................ |
-| Monitor 3  | ........................... | ................ |
-| Myszka     | ........................... | ................ |
-| Klawiatura | ........................... | ................ |
-| Laptop     | ........................... | ................ |
-| Drukarka   | ........................... | ................ |
-| Tablet     | ........................... | ................ |
-| Telefon    | ........................... | ................ |
-| Skaner     | ........................... | ................ |
+   | Produkt | Oczekiwany kolor |
+   |------------|---------------|
+   | Laptop     | Czerwony      |
+   | Drukarka   | Fioletowy     |
+   | Monitor    | Zielony       |
+   | Tablet     | Zielony       |
+   | Telewizor  | Brązowy       |
+   | Skaner     | Fioletowy     |
+   | Klawiatura | Niebieski     |
 
-**Odpowiedz na pytania:**
+2. Dodaj do kodu HTML trzy nowe produkty:
+   - Telefon – zielony.
+   - Głośnik – brązowy.
+   - Kamera – niebieska, posiadająca dokładnie dwie klasy.
+3. Samodzielnie dobierz klasy nowych elementów, korzystając z istniejących reguł CSS.
 
-- Czy kolory produktów uległy zmianie?
-- Dlaczego pierwsze dwa monitory nadal są zielone?
-- Dlaczego później zapisane reguły `.produkt4` i `.promocja4` nie nadpisały koloru zielonego?
-- Który selektor posiada większą specyficzność?
-- Czy ostatnia reguła CSS zawsze ma pierwszeństwo?
+Nie wolno zmieniać istniejącego kodu CSS ani dodawać nowych klas i identyfikatorów.
 
-### Część 4. Sprawdzenie specyficzności – dodatkowa klasa
+### Część II – analiza kodu (5 pkt)
 
-Dodaj do kodu HTML następujący element posiadający trzy klasy:
+Dany jest kod HTML:
 
 ```html
-<div class="produkt4 promocja4 brak4">
-    Telewizor
+<p class="a">Element 1</p>
+
+<p class="a b">Element 2</p>
+
+<p class="b a">Element 3</p>
+
+<p class="a b c">Element 4</p>
+
+<div class="a">
+    <p class="b">Element 5</p>
+    <p class="a b">Element 6</p>
 </div>
 ```
 
-Zapisz plik i odśwież stronę.
-
-**Odpowiedz na pytania:**
-
-- Jaki kolor otrzymał telewizor?
-- Dlaczego telewizor nie jest niebieski, mimo że posiada klasę `brak4`?
-- Dlaczego reguła `.brak4`, zapisana jako ostatnia w CSS, nie nadpisała koloru?
-
-Następnie dodaj na początku czwartej grupy stylów nową regułę:
+Oraz kod CSS:
 
 ```css
-.produkt4.promocja4.brak4 {
-    color: brown;
+.a.b.c {
+    color: orange;
+}
+
+.a.b {
+    color: green;
+}
+
+.a .b {
+    color: blue;
+}
+
+.a, .b {
+    color: purple;
+}
+
+.c {
+    color: red;
 }
 ```
 
-Ponownie zapisz plik i odśwież stronę.
+**Polecenia (bez uruchamiania kodu):**
 
-**Odpowiedz na pytania:**
+1. Podaj ostateczny kolor każdego elementu.
+2. Uzupełnij tabelę, wpisując TAK lub NIE.
 
-- Jaki kolor otrzymał teraz telewizor?
-- Dlaczego nowa reguła nadpisała kolor zielony?
-- Czy liczba selektorów klas w jednym selektorze wpływa na jego specyficzność?
+   | Element   | `.a, .b` | `.a .b` | `.a.b` | `.a.b.c` |
+   |-----------|----------|---------|--------|----------|
+   | Element 1 |          |         |        |          |
+   | Element 2 |          |         |        |          |
+   | Element 3 |          |         |        |          |
+   | Element 4 |          |         |        |          |
+   | Element 5 |          |         |        |          |
+   | Element 6 |          |         |        |          |
 
-### Część 5. Porównanie specyficzności selektorów
+3. Wyjaśnij, dlaczego czwarty element nie otrzyma koloru czerwonego, mimo że reguła `.c` znajduje się na końcu kodu CSS.
+4. Wyjaśnij, który selektor zadecyduje o kolorze szóstego elementu i dlaczego.
+5. Zmień wyłącznie kolejność reguł CSS w taki sposób, aby szósty element był zielony, a pozostałe elementy zachowały swoje kolory.
 
-Uzupełnij tabelę:
+---
 
-| **Selektor CSS** | **Specyficzność** |
-| :--------------: | :---------------: |
-| `.produkt4`      | ................ |
-| `.promocja4`     | ................ |
-| `.brak4`         | ................ |
-| `.produkt4, .promocja4`     | ................ |
-| `.produkt4 .promocja4`      | ................ |
-| `.produkt4.promocja4`       | ................ |
-| `.produkt4.promocja4.brak4` | ................ |
+## Zadanie dodatkowe – samodzielne tworzenie kodu (10 pkt)
 
-### Część 6. Porównanie poznanych selektorów
+Dane są trzy reguły CSS:
 
-Uzupełnij tabelę, wpisując TAK lub NIE.
+```css
+.produkt, .promocja {
+    color: red;
+}
 
-| **Kod HTML**                            | `.produkt4, .promocja4` | `.produkt4 .promocja4` | `.produkt4.promocja4` |
-| :------------------------------------:  | :---------------------: | :--------------------: | :-------------------: |
-| Element posiada tylko klasę `produkt4`  | ....................... | ...................... | ..................... |
-| Element posiada tylko klasę `promocja4` | ....................... | ...................... | ..................... |
-| Element posiada obie klasy              | ....................... | ...................... | ..................... |
-| Element z klasą `promocja4` znajduje się wewnątrz elementu z klasą `produkt4` | ....................... | ...................... | ..................... |
+.produkt .promocja {
+    color: green;
+}
 
-### Część 7. Wnioski
+.produkt.promocja {
+    color: blue;
+}
+```
 
-Na podstawie przeprowadzonych doświadczeń uzupełnij poniższe zdania:
+**Samodzielnie napisz kod HTML**, który pozwoli uzyskać następujące rezultaty:
 
-1. Zapis selektorów klas bez spacji i przecinka oznacza ................................................
-2. Selektor `.produkt4.promocja4` wybiera elementy, które ................................................
-3. Kolejność klas w atrybucie `class` w HTML ................................................
-4. Specyficzność selektora składającego się z dwóch połączonych klas wynosi ................................................
-5. Specyficzność selektora składającego się z trzech połączonych klas wynosi ................................................
-6. Przy jednakowej specyficzności i jednakowym priorytecie wygrywa reguła CSS ................................................
-7. Przy różnej specyficzności i jednakowym priorytecie w pozostałych aspektach kaskady wygrywa selektor ................................................
+| Produkt  | Oczekiwany kolor |
+|----------|-----------------------|
+| Laptop   | Czerwony              |
+| Monitor  | Zielony               |
+| Tablet   | Niebieski             |
+| Drukarka | Domyślny kolor tekstu |
+| Skaner   | Zielony               |
+| Telefon  | Niebieski             |
+
+**Dodatkowe wymagania:**
+
+- Laptop posiada dokładnie jedną klasę.
+- Tablet i telefon posiadają dokładnie dwie klasy, zapisane w odwrotnej kolejności.
+- Skaner znajduje się na co najmniej trzecim poziomie zagnieżdżenia.
+- Drukarka nie posiada żadnej klasy.
+- Nie wolno modyfikować kodu CSS.
+
+---
+
+## Punktacja
+
+| Zadanie   | Część praktyczna | Część analityczna | Razem |
+|-----------|---:|---:|---:|
+| Zadanie 1 | 5 | 5 | 10 |
+| Zadanie 2 | 5 | 5 | 10 |
+| Zadanie 3 | 5 | 5 | 10 |
+| Zadanie 4 | 5 | 5 | 10 |
+| **Zadania obowiązkowe** | **20** | **20** | **40** |
+| Zadanie dodatkowe | 10 | – | 10 |
+| **Łącznie z zadaniem dodatkowym** | **30** | **20** | **50** |
