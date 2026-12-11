@@ -115,8 +115,132 @@
             border-radius: 5px;
         }
 
+        /* Zadanie 6 – panel boczny */
+        .uklad-boczny {
+            background-color: #e7f2fa;
+            padding: 15px;
+            /* Zadanie 6 – uzupełnij style */
+        }
+
+        .menu-boczne {
+            background-color: #205782;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            /* Zadanie 6 – uzupełnij style */
+        }
+
+        .menu-boczne h3 {
+            margin: 0;
+        }
+
+        .menu-boczne a {
+            display: block;
+            background-color: #3278a8;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .tresc-boczna {
+            background-color: white;
+            border: 1px solid #c8dbe8;
+            border-radius: 6px;
+            padding: 15px;
+            min-width: 0;
+            /* Zadanie 6 – uzupełnij style */
+        }
+
+        /* Zadanie 7 – odwracanie kolejności */
+        .wydarzenie {
+            background-color: #e7f2fa;
+            padding: 15px;
+            /* Zadanie 7 – uzupełnij style */
+        }
+
+        .grafika-wydarzenia {
+            width: 220px;
+            height: 150px;
+            flex-shrink: 0;
+            background-color: #3278a8;
+            color: white;
+            text-align: center;
+            line-height: 150px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .opis-wydarzenia {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            min-width: 0;
+            /* Zadanie 7 – uzupełnij style */
+        }
+
+        /* Zadanie 8 – elastyczne kolumny */
+        .kolumny {
+            background-color: #e7f2fa;
+            padding: 15px;
+            /* Zadanie 8 – uzupełnij style */
+        }
+
+        .kolumna {
+            background-color: #3278a8;
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            min-width: 0;
+            /* Zadanie 8 – uzupełnij style */
+        }
+
+        .kolumna-glowna {
+            background-color: #205782;
+            /* Zadanie 8 – uzupełnij style */
+        }
+
+        /* Zadanie 9 – responsywne karty */
+        .karty {
+            background-color: #e7f2fa;
+            padding: 15px;
+            /* Zadanie 9 – uzupełnij style */
+        }
+
+        .karta {
+            background-color: white;
+            border: 1px solid #c8dbe8;
+            border-radius: 6px;
+            padding: 15px;
+            min-height: 180px;
+            /* Zadanie 9 – uzupełnij style */
+        }
+
+        .karta h3 {
+            margin: 0;
+            color: #205782;
+        }
+
+        .karta a {
+            background-color: #205782;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            /* Zadanie 9 – uzupełnij style */
+        }
+
         @media (max-width: 600px) {
             /* Zadanie 5 – dodaj reguły dla małych ekranów */
+
+            /* Zadanie 6 – responsywny panel boczny */
+
+            /* Zadanie 7 – responsywne wydarzenie */
+
+            /* Zadanie 8 – responsywne kolumny */
+
+            /* Zadanie 9 – responsywne karty */
         }
     </style>
 </head>
@@ -131,6 +255,11 @@
         W zadaniach wykorzystaj właściwości:
         display, flex-direction, flex-wrap, justify-content,
         align-content, align-items oraz gap.
+        W zadaniach 6–9 wykorzystaj również: flex, width, max-width,
+        flex-grow, flex-shrink, flex-basis, order lub margin-top,
+        zależnie od wymagań zadania.
+
+        Łączna liczba punktów: 50.
     -->
 
     <header>
@@ -246,8 +375,161 @@
 
             Powyżej 600 px menu i kafelki mają zachować układ z zadań 1–2.
             Sprawdź działanie strony przy szerokości 900 px i 375 px.
+        -->
 
-            Łączna liczba punktów: 25.
+        <section id="panel-boczny">
+            <h2>Informator szkolny</h2>
+            <!--
+                ZADANIE 6 – Responsywny panel po lewej stronie (7 pkt)
+
+                Dla ekranów o szerokości powyżej 600 px:
+                1. Ustaw .uklad-boczny jako kontener Flexbox i rozmieść
+                   jego elementy poziomo: menu po lewej, treść po prawej. (1 pkt)
+                2. Ustaw odstęp 15 px między menu a treścią. (1 pkt)
+                3. Ustaw szerokość .menu-boczne na 180 px i spraw,
+                   aby menu nie zmniejszało swojej szerokości. (1 pkt)
+                4. Spraw, aby .tresc-boczna zajmowała całe pozostałe miejsce. (1 pkt)
+                5. Ustaw .menu-boczne jako kontener Flexbox i ułóż jego
+                   elementy pionowo z odstępem 10 px. (1 pkt)
+
+                Dla ekranów o szerokości do 600 px:
+                6. Przenieś menu nad treść, zmieniając kierunek ułożenia
+                   elementów .uklad-boczny na pionowy. (1 pkt)
+                7. Spraw, aby menu i treść zajmowały całą dostępną
+                   szerokość kontenera. (1 pkt)
+            -->
+            <div class="uklad-boczny">
+                <aside class="menu-boczne">
+                    <h3>Informacje</h3>
+                    <a href="#aktualnosci">Ogłoszenia</a>
+                    <a href="#uczen">Dla ucznia</a>
+                    <a href="#galeria">Galeria</a>
+                </aside>
+                <article class="tresc-boczna">
+                    <h3>Ważne informacje dla uczniów</h3>
+                    <p>Zapoznaj się z aktualnościami, terminami konkursów i wydarzeniami szkolnymi.</p>
+                    <p>Informacje będą aktualizowane na bieżąco.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="wydarzenia">
+            <h2>Wydarzenie miesiąca</h2>
+            <!--
+                ZADANIE 7 – Zmiana kolejności elementów (6 pkt)
+
+                Dla ekranów o szerokości powyżej 600 px:
+                1. Ustaw .wydarzenie jako kontener Flexbox i rozmieść
+                   grafikę po lewej stronie, a opis po prawej. (1 pkt)
+                2. Wyśrodkuj elementy w pionie. (1 pkt)
+                3. Ustaw odstęp 20 px pomiędzy elementami. (1 pkt)
+                4. Spraw, aby opis zajmował całe pozostałe miejsce. (1 pkt)
+
+                Dla ekranów o szerokości do 600 px:
+                5. Ułóż elementy pionowo w odwrotnej kolejności:
+                   najpierw opis, a pod nim grafika. (1 pkt)
+                6. Wyśrodkuj grafikę w poziomie, ogranicz jej szerokość
+                   do 100% dostępnego miejsca i ustaw opis na całą
+                   dostępną szerokość kontenera. (1 pkt)
+
+                Nie zmieniaj kolejności elementów w kodzie HTML.
+            -->
+            <div class="wydarzenie">
+                <div class="grafika-wydarzenia">Grafika wydarzenia</div>
+                <div class="opis-wydarzenia">
+                    <h3>Szkolny konkurs programistyczny</h3>
+                    <p>Zapraszamy uczniów do udziału w konkursie z tworzenia stron i aplikacji internetowych.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="kolumny">
+            <h2>Strefa ucznia</h2>
+            <!--
+                ZADANIE 8 – Elastyczne kolumny (6 pkt)
+
+                Dla ekranów o szerokości powyżej 600 px:
+                1. Ustaw .kolumny jako kontener Flexbox i rozmieść
+                   trzy kolumny poziomo. (1 pkt)
+                2. Ustaw odstęp 15 px pomiędzy kolumnami. (1 pkt)
+                3. Ustaw elastyczne szerokości kolumn w proporcjach
+                   1 : 2 : 1 dla lewej, środkowej i prawej kolumny
+                   (proporcje dotyczą dostępnej przestrzeni po uwzględnieniu
+                   odstępów i paddingu). (1 pkt)
+                4. Spraw, aby wszystkie kolumny miały jednakową wysokość,
+                   niezależnie od długości tekstu. (1 pkt)
+
+                Dla ekranów o szerokości do 600 px:
+                5. Ułóż kolumny pionowo, jedna pod drugą. (1 pkt)
+                6. Spraw, aby środkowa kolumna była pierwsza, a następnie
+                   pojawiły się lewa i prawa kolumna. Wszystkie mają
+                   zajmować całą dostępną szerokość. (1 pkt)
+            -->
+            <div class="kolumny">
+                <div class="kolumna">
+                    <h3>Plan lekcji</h3>
+                    <p>Sprawdź swój plan.</p>
+                </div>
+                <div class="kolumna kolumna-glowna">
+                    <h3>Najnowsze ogłoszenia</h3>
+                    <p>Najważniejsze informacje dotyczące życia szkoły.</p>
+                    <p>Sprawdź terminy projektów i nadchodzących wydarzeń.</p>
+                </div>
+                <div class="kolumna">
+                    <h3>Kalendarz</h3>
+                    <p>Terminy wydarzeń.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="zajecia">
+            <h2>Zajęcia dodatkowe</h2>
+            <!--
+                ZADANIE 9 – Responsywne karty i wyrównanie przycisków (6 pkt)
+
+                Dla ekranów o szerokości powyżej 600 px:
+                1. Ustaw .karty jako kontener Flexbox i rozmieść karty poziomo. (1 pkt)
+                2. Ustaw odstęp 15 px i pozwól kartom przechodzić do
+                   kolejnego wiersza, gdy zabraknie miejsca. (1 pkt)
+                3. Ustaw bazową szerokość karty na 180 px i umożliw
+                   kartom powiększanie się, aby wypełniały wolne miejsce. (1 pkt)
+                4. Ustaw każdą kartę jako osobny kontener Flexbox
+                   z pionowym układem elementów. Karty w tym samym
+                   wierszu powinny mieć jednakową wysokość. (1 pkt)
+                5. Umieść odnośnik „Czytaj więcej” przy dolnej krawędzi
+                   każdej karty, niezależnie od długości tekstu. (1 pkt)
+
+                Dla ekranów o szerokości do 600 px:
+                6. Ułóż karty pionowo, wyłącz zawijanie do kolejnych
+                   kolumn i ustaw szerokość kart na 100%. Przywróć
+                   automatyczny rozmiar bazowy kart i zachowaj odstępy. (1 pkt)
+            -->
+            <div class="karty">
+                <article class="karta">
+                    <h3>Programowanie</h3>
+                    <p>Tworzenie aplikacji internetowych.</p>
+                    <a href="#kontakt">Czytaj więcej</a>
+                </article>
+                <article class="karta">
+                    <h3>Cyberbezpieczeństwo</h3>
+                    <p>Poznawanie zasad bezpiecznego korzystania z sieci, ochrony danych i zabezpieczania systemów informatycznych.</p>
+                    <a href="#kontakt">Czytaj więcej</a>
+                </article>
+                <article class="karta">
+                    <h3>Grafika komputerowa</h3>
+                    <p>Projektowanie grafiki i tworzenie materiałów cyfrowych.</p>
+                    <a href="#kontakt">Czytaj więcej</a>
+                </article>
+            </div>
+        </section>
+
+        <!--
+            Sprawdź wszystkie zadania przy szerokości okna:
+            900 px, 768 px, 601 px, 600 px oraz 375 px.
+            Upewnij się, że strona nie wymaga przewijania w poziomie.
+
+            Punktacja: zadania 1–5 = 25 pkt, zadania 6–9 = 25 pkt.
+            Razem: 50 pkt.
         -->
     </main>
 
