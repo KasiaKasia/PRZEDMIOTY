@@ -1425,3 +1425,212 @@ Wykonaj poniższe polecenia, wykorzystując instrukcje SQL. Nie usuwaj istnieją
 
 8	Wyświetl nazwę produktu, jego cenę, ilość oraz nazwę kategorii, wykorzystując INNER JOIN.	                                    4 pkt
 	Razem	20 pkt
+
+
+## Having, funkcje agregujące. 
+
+```SQL
+CREATE TABLE zamowienia (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_produktu INT NOT NULL,
+    id_klienta INT NOT NULL,
+    ilosc INT NOT NULL,
+    kwota DECIMAL(10,2) NOT NULL,
+    data_zamowienia DATE NOT NULL,
+    status ENUM('oczekujące', 'zrealizowane', 'anulowane')
+);
+
+INSERT INTO zamowienia (id_produktu, id_klienta, ilosc, kwota, data_zamowienia, status)
+VALUES
+(1, 1, 2, 200.00, '2025-04-01', 'zrealizowane'),
+(1, 1, 1, 200.00, '2025-05-01', 'zrealizowane'),
+(2, 1, 5, 300.00, '2025-10-05', 'oczekujące'),
+(3, 2, 3, 400.00, '2025-10-06', 'zrealizowane'),
+(3, 2, 1, 400.00, '2025-09-15', 'oczekujące'),
+(3, 2, 2, 400.50, '2025-11-05', 'anulowane'),
+(4, 3, 3, 600.00, '2025-10-07', 'zrealizowane'),
+(4, 3, 1, 250.00, '2025-11-02', 'anulowane');   
+
+```
+
+HAVING to słowo kluczowe w MySQL, które często bywa mylone z WHERE.
+W skrócie:
+➡️ **WHERE** filtruje pojedyncze wiersze przed grupowaniem,
+➡️ **HAVING** filtruje całe grupy po wykonaniu GROUP BY.
+
+
+
+### **Składnia**
+```SQL
+SELECT kolumna, funkcja_agregująca(...)
+FROM tabela
+[WHERE warunek]
+GROUP BY kolumna
+HAVING warunek_na_grupie;
+```
+
+Różnica między WHERE a HAVING
+ 
+| Etap        | Kiedy działa                 | Co filtruje         |
+|-------------|------------------------------|---------------------|
+| WHERE       | Przed grupowaniem (GROUP BY) | Pojedyncze wiersze  |
+| HAVING      | Po grupowaniu                | Całe grupy wynikowe |
+
+
+### Krok po kroku
+
+1. **Na początku chcesz zobaczyć sumę zamówień każdego klienta**
+
+```SQL
+SELECT id_klienta, SUM(kwota) AS suma_zamowien
+FROM zamowienia
+GROUP BY id_klienta;
+```
+
+| id_klienta  | suma_zamowien |
+|-------------|---------------|
+| 1           | 700.00  | 
+| 2           | 1200.50 | 
+| 3           | 850.00  | 
+
+2. **Teraz chcesz tylko klientów, którzy wydali więcej niż 300 zł**
+
+```SQL
+SELECT id_klienta, SUM(kwota) AS suma_zamowien
+FROM zamowienia
+GROUP BY id_klienta
+HAVING SUM(kwota) > 300;
+```
+
+
+| id_klienta  | suma_zamowien |
+|-------------|---------------|
+| 1           | 700.00  | 
+| 2           | 1200.50 | 
+| 3           | 850.00  | 
+
+
+**Można używać HAVING bez GROUP BY**
+**Jeśli nie masz GROUP BY, HAVING może nadal działać, ale wtedy traktuje cały zestaw wyników jako jedną grupę.**
+
+```SQL
+SELECT SUM(kwota) AS suma
+FROM zamowienia
+HAVING SUM(kwota) > 1000;
+```
+
+| suma    |
+|---------|
+| 2750.50 |
+
+## **Funkcje agregujące**
+
+1. **SUM() z warunkiem i GROUP BY**
+
+Suma wartości zamówień (ilość * kwota) dla każdego klienta, tylko dla zamówień "zrealizowanych".
+
+```SQL
+SELECT id_klienta,
+SUM(ilosc * kwota) AS laczna_kwota
+FROM zamowienia
+WHERE status = 'zrealizowane'
+GROUP BY id_klienta;
+```
+
+
+| id_klienta  | suma_zamowien |
+|-------------|---------------|
+| 1           | 600.00        | 
+| 2           | 1200.00       | 
+| 3           | 1800.00       |
+
+2. **AVG() + ROUND()**
+Średnia wartość pojedynczego zamówienia w zaokrągleniu do 2 miejsc po przecinku.
+
+```SQL
+SELECT id_klienta,
+ROUND(AVG(ilosc * kwota), 2) AS srednia_wartosc_zamowienia
+FROM zamowienia
+GROUP BY id_klienta;
+```
+
+| id_klienta    | srednia_wartosc_zamowienia |
+|---------------|----------------------------|
+| 1             | 700.00  |
+| 2             | 800.33  |
+| 3             | 1025.00 |
+
+
+3. **COUNT(DISTINCT ...)**
+
+Ile różnych produktów zamówił każdy klient.
+
+```SQL
+SELECT id_klienta,
+COUNT(DISTINCT id_produktu) AS unikalne_produkty
+FROM zamowienia
+GROUP BY id_klienta;
+```
+
+| id_klienta    | unikalne_produkty |
+|---------------|-------------------|
+| 1             | 2 |
+| 2             | 1 |
+| 3             | 1 |
+
+
+4. **MIN() i MAX() z datami**
+Najstarsze i najnowsze zamówienie dla każdego klienta.
+
+```SQL
+SELECT id_klienta,
+MIN(data_zamowienia) AS pierwsze_zamowienie,
+MAX(data_zamowienia) AS ostatnie_zamowienie
+FROM zamowienia
+GROUP BY id_klienta;
+```
+
+| id_klienta    | pierwsze_zamowienie | ostatnie_zamowienie |
+|---------------|---------------------|---------------------|
+| 1             | 2025-04-01          | 2025-10-05 |
+| 2             | 2025-09-15          | 2025-11-05 |
+| 3             | 2025-10-07          | 2025-11-02 |
+
+5. **GROUP_CONCAT() 🧩 (często pojawia się na egzaminie!)**
+Wypisanie wszystkich statusów zamówień dla każdego klienta w jednej kolumnie.
+
+```SQL
+SELECT id_klienta,
+GROUP_CONCAT(DISTINCT status ORDER BY status SEPARATOR ', ') AS statusy
+FROM zamowienia
+GROUP BY id_klienta;
+```
+
+| id_klienta    | unikalne_produkty   |
+|---------------|---------------------|
+| 1             | oczekujące, zrealizowane |
+| 2             | oczekujące, zrealizowane, anulowane |
+| 3             | zrealizowane, anulowane |
+
+
+### **Podzapytanie z agregacją**
+
+Klient, który wydał najwięcej pieniędzy łącznie.
+
+```SQL
+SELECT id_klienta, SUM(ilosc * kwota) AS suma
+    FROM zamowienia
+    GROUP BY id_klienta
+HAVING suma = (
+    SELECT MAX(suma_kwot)
+    FROM (
+    SELECT SUM(ilosc * kwota) AS suma_kwot
+        FROM zamowienia
+        GROUP BY id_klienta
+    ) AS t
+);
+```
+
+| id_klienta | suma   |
+|------------|--------|
+| 2          | 2401.00|
