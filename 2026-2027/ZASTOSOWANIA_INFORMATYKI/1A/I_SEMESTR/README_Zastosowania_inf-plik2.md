@@ -977,3 +977,195 @@ Stanowi jeden z podstawowych elementów **cyberbezpieczeństwa**.
 Wpisz wiadomość i zmień wartość klucza, aby zobaczyć, jak działa prosty algorytm szyfrujący.
 
 ![Kryptografia](img/Klucz-przesuniecie_liter.svg)
+
+
+## Cyberbezpieczeństwo (Cybersecurity)
+
+ 
+**Cyberbezpieczeństwo (ang. Cybersecurity)** to zbiór zasad, technologii, procesów i działań mających na celu ochronę systemów informatycznych, sieci komputerowych, urządzeń, aplikacji oraz danych przed zagrożeniami cyfrowymi, nieautoryzowanym dostępem, kradzieżą, uszkodzeniem lub utratą informacji.
+
+Głównym **celem cyberbezpieczeństwa jest zapewnienie bezpiecznego funkcjonowania systemów informatycznych** oraz ochrony przechowywanych i przesyłanych danych.
+
+### Podstawowe cele cyberbezpieczeństwa – model CIA
+
+**Model CIA (Confidentiality, Integrity, Availability)** określa trzy podstawowe **filary bezpieczeństwa informacji**.
+
+| Cel              | Nazwa angielska | Znaczenie |
+|------------------|-----------------|-----------------------------------------------------------------------------------|
+| **Poufność**     | Confidentiality | Dostęp do informacji mają wyłącznie osoby uprawnione.                             |
+| **Integralność** | Integrity       | Dane są poprawne i nie zostały zmodyfikowane w sposób nieautoryzowany.            |
+| **Dostępność**   | Availability    | Dane i systemy są dostępne dla uprawnionych użytkowników wtedy, gdy są potrzebne. |
+
+### Obszary cyberbezpieczeństwa
+
+| Obszar                   | Opis                                                                    |
+|--------------------------|-------------------------------------------------------------------------|
+| Bezpieczeństwo sieci     | Ochrona sieci komputerowych przed atakami i nieautoryzowanym dostępem.  |
+| Bezpieczeństwo aplikacji | Ochrona aplikacji przed podatnościami i atakami.                        |
+| Bezpieczeństwo danych    | Ochrona informacji przed kradzieżą, utratą i nieuprawnioną modyfikacją. |
+| Bezpieczeństwo systemów operacyjnych | Zabezpieczanie systemów operacyjnych i ich zasobów.         |
+| Bezpieczeństwo chmury    | Ochrona danych, aplikacji i usług działających w chmurze.               |
+| Kryptografia             | Ochrona informacji za pomocą metod kryptograficznych, np. szyfrowania.  |
+| Zarządzanie dostępem     | Kontrolowanie uprawnień użytkowników do systemów i danych.              |
+| Reagowanie na incydenty | Wykrywanie zagrożeń oraz reagowanie na naruszenia bezpieczeństwa.        |
+
+### Przykładowe zagrożenia cyberbezpieczeństwa
+
+| Zagrożenie        | Opis                                                                                          |
+|-------------------|-----------------------------------------------------------------------------------------------|
+| Malware           | Złośliwe oprogramowanie służące do wyrządzania szkód lub kradzieży danych.                    |
+| Wirus komputerowy | Złośliwy program, który dołącza się do innych plików lub programów.                           |
+| Phishing          | Próba wyłudzenia danych poprzez podszywanie się pod zaufaną osobę lub instytucję.             |
+| Ransomware        | Złośliwe oprogramowanie blokujące dostęp do danych lub szyfrujące je w celu wymuszenia okupu. |
+| Spyware           | Oprogramowanie szpiegujące użytkownika.                                                       |
+| Trojan            | Złośliwe oprogramowanie podszywające się pod legalny lub użyteczny program.                   |
+| Brute Force       | Próba odgadnięcia hasła poprzez sprawdzanie wielu możliwych kombinacji.                       |
+| DDoS              | Atak polegający na przeciążeniu usługi dużą liczbą żądań pochodzących z wielu źródeł.         |
+| SQL Injection     | Atak wykorzystujący nieprawidłowe przetwarzanie danych wejściowych w zapytaniach SQL.         |
+| XSS               | Atak polegający na wstrzyknięciu złośliwego kodu wykonywanego w przeglądarce użytkownika.     |
+| Socjotechnika     | Manipulowanie człowiekiem w celu uzyskania informacji lub skłonienia go do określonego działania. |
+
+### Podstawowe metody ochrony
+
+* Stosowanie silnych i unikalnych haseł.
+* Korzystanie z menedżerów haseł.
+* Stosowanie uwierzytelniania wieloskładnikowego (MFA).
+* Regularne aktualizowanie systemów i aplikacji.
+* Korzystanie z oprogramowania antywirusowego.
+* Stosowanie zapór sieciowych (Firewall).
+* Regularne wykonywanie kopii zapasowych (Backup).
+* Szyfrowanie danych.
+* Korzystanie z bezpiecznych protokołów, np. HTTPS.
+* Ograniczanie uprawnień użytkowników.
+* Monitorowanie aktywności systemów informatycznych.
+* Weryfikowanie danych wprowadzanych przez użytkowników.
+* Unikanie podejrzanych wiadomości, linków i załączników.
+* Edukowanie użytkowników w zakresie bezpieczeństwa.
+
+### Podstawowe pojęcia związane z cyberbezpieczeństwem
+
+| Pojęcie          | Nazwa angielska   | Znaczenie                                                                           |
+|------------------|-------------------|-------------------------------------------------------------------------------------|
+| Uwierzytelnianie | Authentication    | Sprawdzanie tożsamości użytkownika.                                                 |
+| Autoryzacja      | Authorization     | Określanie uprawnień użytkownika.                                                   |
+| Szyfrowanie      | Encryption        | Przekształcanie danych do postaci nieczytelnej dla osób nieuprawnionych.            |
+| Deszyfrowanie    | Decryption        | Przywracanie zaszyfrowanych danych do ich pierwotnej postaci.                       |
+| Funkcja skrótu   | Hash Function     | Przekształcanie danych wejściowych w skrót o określonej długości.                   |
+| Podpis cyfrowy   | Digital Signature | Mechanizm umożliwiający weryfikację autentyczności i integralności danych.          |
+| Podatność        | Vulnerability     | Słabość systemu, która może zostać wykorzystana przez zagrożenie.                   |
+| Zagrożenie       | Threat            | Potencjalna przyczyna naruszenia bezpieczeństwa.                                    |
+| Ryzyko           | Risk              | Możliwość wystąpienia szkody, uwzględniająca prawdopodobieństwo i skutki zdarzenia. |
+| Incydent bezpieczeństwa | Security Incident | Zdarzenie naruszające bezpieczeństwo informacji lub systemu.                 |
+| Zapora sieciowa  | Firewall          | Mechanizm kontrolujący ruch sieciowy zgodnie z określonymi regułami.                |
+| Kopia zapasowa   | Backup            | Kopia danych umożliwiająca ich odzyskanie w przypadku utraty.                       |
+
+ 
+
+### **Cyberbezpieczeństwo pozwala:**
+
+* Chronić dane osobowe i informacje poufne.
+* Zapobiegać kradzieży tożsamości.
+* Ograniczać ryzyko strat finansowych.
+* Zapobiegać nieautoryzowanemu dostępowi do systemów.
+* Zapewniać ciągłość działania usług informatycznych.
+* Chronić infrastrukturę informatyczną przedsiębiorstw.
+* Zapewniać bezpieczeństwo komunikacji elektronicznej.
+* Zwiększać zaufanie użytkowników do usług cyfrowych.
+
+### Podsumowanie
+
+**Cyberbezpieczeństwo jest dziedziną informatyki zajmującą się ochroną danych, urządzeń, aplikacji, systemów informatycznych oraz sieci komputerowych przed zagrożeniami cyfrowymi.**
+
+Obejmuje zarówno rozwiązania techniczne, jak i działania organizacyjne oraz edukację użytkowników.
+
+Podstawowymi filarami cyberbezpieczeństwa są:
+
+- **Poufność (Confidentiality)**
+- **Integralność (Integrity)**
+- **Dostępność (Availability)**
+
+Tworzą one model bezpieczeństwa informacji nazywany modelem **CIA**.
+
+#### Zadanie – Sprawdzanie integralności pliku 
+
+1. Utwórz na pulpicie katalog Cyberbezpieczenstwo.
+2. Utwórz w nim plik tekstowy wiadomosc.txt.
+3. Zapisz w pliku tekst: Informatyka jest ciekawa.
+4. Uruchom PowerShell w utworzonym katalogu.
+5. Wygeneruj skrót SHA-256 pliku za pomocą polecenia:
+
+   ```powershell
+   Get-FileHash wiadomosc.txt -Algorithm SHA256
+   ```
+
+6. Utwórz kopię pliku o nazwie kopia.txt.
+7. Wygeneruj skrót SHA-256 obu plików.
+8. Porównaj otrzymane wartości.
+
+
+# Zadanie 1 – Sprawdzanie integralności pliku (SHA-256)
+
+## Rozwiązanie  
+
+Wszystkie poniższe polecenia wykonaj w PowerShell w systemie Windows.
+
+### 1. Utworzenie katalogu na pulpicie
+
+```powershell
+cd ([Environment]::GetFolderPath("Desktop"))
+mkdir Cyberbezpieczenstwo
+cd Cyberbezpieczenstwo
+```
+
+### 2. Utworzenie pliku tekstowego
+
+```powershell
+New-Item wiadomosc.txt -ItemType File
+```
+
+### 3. Zapisanie tekstu w pliku
+
+```powershell
+Set-Content wiadomosc.txt "Informatyka jest ciekawa."
+Get-Content wiadomosc.txt
+```
+
+### 4. Wygenerowanie skrótu SHA-256 pliku
+
+```powershell
+Get-FileHash wiadomosc.txt -Algorithm SHA256
+```
+
+W kolumnie `Hash` zostanie wyświetlony skrót składający się z 64 znaków szesnastkowych (256 bitów).
+
+### 5. Utworzenie kopii pliku
+
+```powershell
+Copy-Item wiadomosc.txt kopia.txt
+```
+
+### 6. Wygenerowanie i porównanie skrótów obu plików
+
+```powershell
+Get-FileHash wiadomosc.txt, kopia.txt -Algorithm SHA256
+```
+
+**Wynik:** oba skróty są identyczne, ponieważ pliki mają taką samą zawartość. Różne nazwy plików nie wpływają na skrót.
+
+### 7. Zmiana jednej litery w pliku kopia.txt
+
+```powershell
+Set-Content kopia.txt "informatyka jest ciekawa."
+```
+
+Wielka litera `I` została zamieniona na małą literę `i`.
+
+### 8. Ponowne wygenerowanie i porównanie skrótów
+
+```powershell
+Get-FileHash wiadomosc.txt, kopia.txt -Algorithm SHA256
+```
+
+**Wynik:** skróty są różne, ponieważ zawartość kopii została zmieniona.
+
+**Wniosek:** funkcja skrótu SHA-256 pozwala wykrywać zmiany zawartości pliku poprzez porównanie jego skrótu z wcześniej zapisanym, zaufanym skrótem. Jest to przykład weryfikacji integralności danych. Dużą zmianę skrótu po niewielkiej zmianie danych nazywamy efektem lawinowym (ang. Avalanche Effect).
