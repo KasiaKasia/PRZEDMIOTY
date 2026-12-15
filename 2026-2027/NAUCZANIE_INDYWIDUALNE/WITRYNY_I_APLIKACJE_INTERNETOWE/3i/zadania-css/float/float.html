@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Właściwość float w CSS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+		/*
+		display: flow-root sprawia, że rodzic automatycznie dopasowuje swoją wysokość, 
+		uwzględniając elementy potomne posiadające właściwość float.
+		*/
+        .kontener {
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 20px;
+            display: flow-root;
+        }
+
+        .blok {
+            width: 120px;
+            height: 80px;
+            background-color: lightblue;
+            text-align: center;
+            line-height: 80px;
+        }
+
+        /* PRZYKŁAD 1 */
+        .lewy {
+            float: left;
+        }
+
+        /* PRZYKŁAD 2 */
+        .prawy {
+            float: right;
+        }
+
+        /* PRZYKŁAD 3 */
+        .brak {
+            float: none;
+        }
+
+        /* PRZYKŁAD 4 */
+        .rodzic {
+            float: right;
+            width: 50%;
+            background-color: lightgreen;
+            padding: 10px;
+        }
+
+        .dziecko {
+            float: inherit;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Właściwość float w CSS</h1>
+
+    <h2>1. float: left</h2>
+
+    <div class="kontener">
+        <div class="blok lewy">LEFT</div>
+
+        <p>
+            Element został przesunięty w lewą stronę kontenera. 
+			Tekst opływa element z prawej strony.
+        </p>
+    </div>
+
+
+    <h2>2. float: right</h2>
+
+    <div class="kontener">
+        <div class="blok prawy">RIGHT</div>
+
+        <p>
+            Element został przesunięty w prawą stronę kontenera. 
+			Tekst opływa element z lewej strony.
+        </p>
+    </div>
+
+
+    <h2>3. float: none</h2>
+
+    <div class="kontener">
+        <div class="blok brak">NONE</div>
+
+        <p>
+            Element pozostaje w normalnym przepływie dokumentu. Tekst znajduje się pod elementem.
+        </p>
+    </div>
+
+
+    <h2>4. float: inherit</h2>
+
+    <div class="kontener">
+
+        <div class="rodzic">
+
+            <div class="blok dziecko">INHERIT</div>
+
+            <p>Element rodzica</p>
+
+        </div>
+
+        <p>
+            Element potomny dziedziczy wartość właściwości
+            float po swoim rodzicu.
+        </p>
+
+    </div>
+
+</body>
+</html>

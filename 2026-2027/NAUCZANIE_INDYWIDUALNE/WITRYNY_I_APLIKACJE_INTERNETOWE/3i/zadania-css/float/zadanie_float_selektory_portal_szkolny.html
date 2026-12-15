@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal szkolny – zadanie CSS float</title>
+    <!--
+    
+
+    CEL: zbuduj układ strony za pomocą float, clear oraz selektorów CSS.
+    Uzupełnij wyłącznie CSS w oznaczonym miejscu. Nie zmieniaj HTML
+    ani gotowych stylów. Nie używaj Flexbox, Grid, pozycjonowania
+    absolutnego, pseudoelementów ani reguł responsywnych.
+    Pracuj w oknie przeglądarki o szerokości co najmniej 1060px.
+
+    1. NAGŁÓWEK (4 pkt)
+       - Ustaw .logo po lewej stronie za pomocą float:left. (1 pkt)
+       - Ustaw .menu po prawej stronie za pomocą float:right. (1 pkt)
+       - Ustaw elementy li będące bezpośrednimi dziećmi ul w menu
+         poziomo za pomocą float:left. Użyj selektora >. (1 pkt)
+       - Dodaj margines z lewej 12px każdemu li w menu, który
+         występuje bezpośrednio po innym li. Użyj selektora +. (1 pkt)
+
+    2. UKŁAD DWUKOLUMNOWY (4 pkt)
+       - Ustaw .aktualnosci po lewej stronie, a .panel po prawej
+         za pomocą float. (2 pkt)
+       - Nadaj .aktualnosci szerokość 620px, a .panel 280px. (2 pkt)
+       Podane szerokości dotyczą zawartości elementów. Gotowe style
+       dodają padding i obramowanie, dlatego nie zmieniaj tych wartości.
+
+    3. OPŁYWANIE TEKSTU (4 pkt)
+       - Ustaw .foto-lewa po lewej stronie tekstu. (1 pkt)
+       - Dodaj ilustracji lewego artykułu margines 15px z prawej
+         oraz 10px od dołu. (1 pkt)
+       - Ustaw .foto-prawa po prawej stronie tekstu. (1 pkt)
+       - Dodaj ilustracji prawego artykułu margines 15px z lewej
+         oraz 10px od dołu. (1 pkt)
+       Tekst ma opływać ilustracje, a nie zaczynać się dopiero pod nimi.
+
+    4. KAFELKI WYDARZEŃ (5 pkt)
+       - Ustaw wszystkie .kafelek po lewej stronie za pomocą float:left. (1 pkt)
+       - Nadaj każdemu kafelkowi szerokość 278px. (1 pkt)
+       - Dodaj margines prawy 22px wszystkim kafelkom. (1 pkt)
+       - Usuń prawy margines kafelków posiadających dodatkową klasę
+         ostatni-w-rzedzie. Są to kafelki 3 i 6. (1 pkt)
+       - Kafelek z dodatkową klasą nowy-rzad ma rozpoczynać drugi rząd
+         niezależnie od wysokości poprzednich kafelków. Użyj clear:left. (1 pkt)
+       Oczekiwany efekt: dwa rzędy po trzy kafelki.
+
+    5. ZAKOŃCZENIE OPŁYWANIA (3 pkt)
+       - Ustaw clear:both dla wszystkich elementów klasy koniec-plywania.
+         Są już umieszczone w HTML, po elementach pływających. (2 pkt)
+       - Ustaw clear:both dla stopki. (1 pkt)
+       Tła i obramowania nagłówka, artykułów oraz sekcji wydarzeń
+       mają obejmować wszystkie ich elementy pływające.
+
+    6. SELEKTORY CSS (5 pkt)
+       a) Selektor grupujący z przecinkiem , (1 pkt)
+          W jednej regule ustaw kolor #205782 oraz rozmiar 18px
+          dla elementów h3 w artykułach i elementów h3 w kafelkach.
+          Nagłówek h3 w panelu bocznym ma pozostać bez zmian.
+
+       b) Selektor dziecka > (1 pkt)
+          W liście ogłoszeń .lista-ogloszen ustaw jasnoniebieskie tło
+          (#e8f2fa) oraz padding 5px WYŁĄCZNIE bezpośrednim elementom li.
+          Zagnieżdżone elementy li nie mogą otrzymać tych stylów bezpośrednio.
+
+       c) Selektor sąsiadującego rodzeństwa + (1 pkt)
+          W panelu bocznym ustaw kolor #23623a oraz pogrubienie tylko
+          akapitowi p znajdującemu się bezpośrednio po nagłówku h3.
+          Drugi akapit ma pozostać bez zmian.
+
+       d) Selektor kolejnego rodzeństwa ~ (1 pkt)
+          Wśród kafelków ustaw kolor tła #e0f2df wszystkim kafelkom
+          znajdującym się PO kafelku z klasą wyrozniony.
+          Zmienione mają zostać tylko kafelki 3, 4, 5 i 6.
+
+       e) Selektor złożony (1 pkt)
+          Nadaj pomarańczowe obramowanie 2px solid #e67e22
+          wyłącznie elementowi, który jednocześnie posiada klasy
+          kafelek i wyrozniony. Nie zmieniaj innych kafelków.
+
+    OCZEKIWANY UKŁAD:
+    +---------------------------------------------------------+
+    | LOGO                              START | WYDARZENIA | KONTAKT|
+    +-----------------------------------------+---------------+
+    | AKTUALNOŚCI                             | OGŁOSZENIA    |
+    | [FOTO] tekst opływający ilustrację      | Lista         |
+    | tekst opływający ilustrację [FOTO]      | Informacje    |
+    +-----------------------------------------+---------------+
+    | WYDARZENIA                                              |
+    | [ kafelek 1 ]    [ kafelek 2 ]    [ kafelek 3 ]         |
+    | [ kafelek 4 ]    [ kafelek 5 ]    [ kafelek 6 ]         |
+    +---------------------------------------------------------+
+    | STOPKA                                                  |
+    +---------------------------------------------------------+
+
+    Oddaj uzupełniony plik HTML. Pokaż nauczycielowi działającą stronę.
+    Nie trzeba przygotowywać dokumentacji.
+    Maksymalna liczba punktów: 25.
+    -->
+    <style>
+        /* GOTOWE STYLE – NIE MODYFIKUJ */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #edf3f8;
+            color: #233446;
+        }
+        .strona {
+            width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        header {
+            padding: 20px;
+            background-color: #205782;
+            color: white;
+            border-radius: 6px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .menu a {
+            display: block;
+            padding: 6px 10px;
+            color: white;
+            text-decoration: none;
+            background-color: #3278a8;
+            border-radius: 4px;
+        }
+        .menu a:hover { background-color: #163f60; }
+        .kolumny { margin: 20px 0; }
+        .aktualnosci, .panel, .wydarzenia {
+            background-color: white;
+            border: 1px solid #cbd8e4;
+            border-radius: 6px;
+            padding: 18px;
+        }
+        h2 { margin-top: 0; color: #205782; }
+        h3 { margin-top: 0; }
+        article {
+            border-bottom: 1px solid #dbe5ed;
+            padding: 12px 0;
+        }
+        .drugi-artykul { border-bottom: none; }
+        article p { margin: 0 0 10px; }
+        .foto-lewa, .foto-prawa {
+            width: 140px;
+            max-width: 100%;
+            height: 100px;
+            margin: 0;
+            background-color: #d7e9f7;
+            color: #205782;
+            text-align: center;
+            line-height: 100px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .foto-prawa { background-color: #d8efdf; color: #23623a; }
+        .panel ul { padding-left: 20px; }
+        .panel a { color: #205782; }
+        .wydarzenia { margin-bottom: 20px; }
+        .kafelek {
+            background-color: #e8f2fa;
+            border: 1px solid #b9d1e4;
+            border-radius: 5px;
+            padding: 12px;
+            margin-bottom: 12px;
+            min-height: 120px;
+        }
+        .kafelek h3 { margin: 0 0 5px; }
+        .kafelek p { margin: 0; }
+        footer {
+            background-color: #205782;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        /* =====================================================
+           TUTAJ NAPISZ ROZWIĄZANIE ZADANIA
+           ===================================================== */
+
+        /* 1. Nagłówek */
+
+
+        /* 2. Układ dwukolumnowy */
+
+
+        /* 3. Opływanie tekstu */
+
+
+        /* 4. Kafelki wydarzeń */
+
+
+        /* 5. Zakończenie opływania */
+
+
+        /* 6a. Selektor grupujący , */
+
+
+        /* 6b. Selektor dziecka > */
+
+
+        /* 6c. Selektor sąsiadującego rodzeństwa + */
+
+
+        /* 6d. Selektor kolejnego rodzeństwa ~ */
+
+
+        /* 6e. Selektor złożony */
+
+
+    </style>
+</head>
+<body>
+    <div class="strona">
+        <header>
+            <div class="logo">Portal szkolny</div>
+            <nav class="menu" aria-label="Menu główne">
+                <ul>
+                    <li><a href="#start">Start</a></li>
+                    <li><a href="#wydarzenia">Wydarzenia</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+            <div class="koniec-plywania"></div>
+        </header>
+
+        <main id="start">
+            <div class="kolumny">
+                <section class="aktualnosci">
+                    <h2>Aktualności szkolne</h2>
+                    <article>
+                        <h3>Warsztaty programowania</h3>
+                        <div class="foto-lewa" role="img" aria-label="Ilustracja warsztatów">KODOWANIE</div>
+                        <p>W naszej szkole odbyły się warsztaty programowania dla uczniów klas pierwszych. Uczestnicy poznawali podstawy tworzenia stron internetowych, pracowali z HTML i CSS oraz przygotowywali własne projekty.</p>
+                        <p>Podczas zajęć uczniowie uczyli się planowania układu strony, dobierania kolorów oraz współpracy w zespołach. Najciekawsze projekty zostaną zaprezentowane podczas szkolnego dnia informatyki.</p>
+                        <div class="koniec-plywania"></div>
+                    </article>
+                    <article class="drugi-artykul">
+                        <h3>Dzień cyberbezpieczeństwa</h3>
+                        <div class="foto-prawa" role="img" aria-label="Ilustracja bezpieczeństwa cyfrowego">OCHRONA</div>
+                        <p>Uczniowie poznali zasady bezpiecznego korzystania z Internetu, tworzenia silnych haseł i rozpoznawania podejrzanych wiadomości. Wykonali także krótkie ćwiczenie dotyczące integralności plików.</p>
+                        <p>Spotkanie zakończyło się pokazem narzędzi służących do ochrony danych oraz rozmową o odpowiedzialnym korzystaniu z technologii.</p>
+                        <div class="koniec-plywania"></div>
+                    </article>
+                </section>
+
+                <aside class="panel">
+                    <h2>Ogłoszenia</h2>
+                    <ul class="lista-ogloszen">
+                        <li>Konkurs programistyczny – zapisy
+                            <ul>
+                                <li>Etap szkolny</li>
+                                <li>Etap międzyszkolny</li>
+                            </ul>
+                        </li>
+                        <li>Konsultacje z informatyki</li>
+                        <li>Szkolne koło robotyki</li>
+                    </ul>
+                    <h3>Przydatne informacje</h3>
+                    <p><a href="#wydarzenia">Zobacz wydarzenia szkolne</a></p>
+                    <p>Pracownia informatyczna – sala 12.</p>
+                </aside>
+                <div class="koniec-plywania"></div>
+            </div>
+
+            <section id="wydarzenia" class="wydarzenia">
+                <h2>Nadchodzące wydarzenia</h2>
+                <div class="kafelki">
+                    <div class="kafelek"><h3>1. Hackathon</h3><p>Praca zespołowa nad projektem informatycznym.</p></div>
+                    <div class="kafelek wyrozniony"><h3>2. Robotyka</h3><p>Budowanie i programowanie robotów.</p></div>
+                    <div class="kafelek ostatni-w-rzedzie"><h3>3. Bezpieczny Internet</h3><p>Warsztaty o ochronie danych i rozpoznawaniu phishingu.</p></div>
+                    <div class="kafelek nowy-rzad"><h3>4. Grafika</h3><p>Projektowanie plakatu szkolnego.</p></div>
+                    <div class="kafelek"><h3>5. Bazy danych</h3><p>Pierwsze kroki z SQL.</p></div>
+                    <div class="kafelek ostatni-w-rzedzie"><h3>6. Strony WWW</h3><p>Tworzenie witryny internetowej z HTML i CSS.</p></div>
+                    <div class="koniec-plywania"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="kontakt">Portal szkolny | Pracownia informatyczna</footer>
+    </div>
+</body>
+</html>
