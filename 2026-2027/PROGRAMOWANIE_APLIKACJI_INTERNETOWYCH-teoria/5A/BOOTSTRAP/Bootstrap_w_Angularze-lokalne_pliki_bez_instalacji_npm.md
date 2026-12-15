@@ -1,20 +1,14 @@
 # Bootstrap w Angularze – lokalne pliki bez instalacji npm
 
-## 1. Cel instrukcji
+# SPOSÓB 1
+## Krok 1. Pobranie biblioteki Bootstrap
 
-Dołączenie biblioteki Bootstrap 5.3 do istniejącego projektu Angular za pomocą lokalnych plików CSS i JavaScript, bez wykonywania `npm install bootstrap` i bez korzystania z CDN podczas działania aplikacji.
-
-Zakładamy, że projekt Angular został już utworzony, a jego zależności są zainstalowane.
-
-## 2. Pobranie biblioteki Bootstrap
-
-### Sposób A – pobranie archiwum ZIP (zalecany)
+### Pobranie archiwum ZIP (zalecany)
 
 1. Otwórz [oficjalną stronę pobierania Bootstrap 5.3](https://getbootstrap.com/docs/5.3/getting-started/download/#compiled-css-and-js).
 2. W sekcji **Compiled CSS and JS** kliknij **Download**.
-3. Możesz również użyć [bezpośredniego linku do archiwum ZIP Bootstrap 5.3.9](https://github.com/twbs/bootstrap/releases/download/v5.3.9/bootstrap-5.3.9-dist.zip).
-4. Rozpakuj archiwum ZIP.
-5. Odszukaj w rozpakowanym katalogu następujące pliki:
+3. Rozpakuj archiwum ZIP.
+4. Odszukaj w rozpakowanym katalogu następujące pliki:
 
 ```text
 bootstrap-5.3.9-dist/
@@ -23,26 +17,13 @@ bootstrap-5.3.9-dist/
 └── js/
     └── bootstrap.bundle.min.js
 ```
-
-### Sposób B – pobranie pojedynczych plików
-
-Otwórz poniższe linki i zapisz pliki na dysku (np. za pomocą Ctrl + S w przeglądarce):
-
-- [bootstrap.min.css](https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css)
-- [bootstrap.bundle.min.js](https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js)
-
-Zachowaj dokładne nazwy i rozszerzenia plików. Nie zapisuj ich jako plików `.txt` ani `.html`. Oba pliki powinny pochodzić z tej samej wersji Bootstrap.
-
-> Powyższe adresy służą wyłącznie do pobrania plików. Nie umieszczamy adresów CDN w aplikacji Angular.
-
+ 
 | Plik | Zastosowanie |
 |---|---|
 | `bootstrap.min.css` | Klasy CSS, przyciski, formularze, siatka Grid, Flexbox, kolory i odstępy. |
-| `bootstrap.bundle.min.js` | Elementy interaktywne: menu rozwijane, modale, akordeony i karuzele. Zawiera również Popper. |
+| `bootstrap.bundle.min.js` | Elementy interaktywne: menu rozwijane, modale, akordeony i karuzele. Zawiera również Popper. | 
 
-## 3. Metoda I – katalog `src/assets` i konfiguracja `angular.json`
-
-### Krok 1. Umieszczenie plików w projekcie
+## Krok 2. Umieszczenie plików w projekcie
 
 W katalogu `src` utwórz folder `assets`, a w nim folder `bootstrap` z podkatalogami `css` i `js`. Skopiuj pobrane pliki zgodnie z poniższą strukturą:
 
@@ -62,7 +43,8 @@ projekt-angular/
 └── package.json
 ```
 
-### Krok 2. Konfiguracja pliku `angular.json`
+
+## Krok 3. Konfiguracja pliku `angular.json`
 
 Otwórz plik `angular.json`. Odszukaj właściwości `styles` i `scripts` w konfiguracji budowania aplikacji:
 
@@ -97,6 +79,55 @@ Angular dołączy oba pliki globalnie podczas budowania aplikacji. Nie musisz do
 
 Własny plik stylów umieszczamy po Bootstrapie, aby przy takiej samej specyficzności selektorów nasze późniejsze reguły mogły nadpisywać wcześniejsze style.
 
+
+
+## Sprawdzenie działania stylów CSS
+
+W pliku `src/app/app.html` (lub `app.component.html` w starszych projektach) umieść poniższy kod:
+
+```html
+<div class="container mt-4">
+    <h1 class="text-primary text-center">Bootstrap w Angularze</h1>
+
+    <div class="alert alert-success">
+        Bootstrap działa lokalnie!
+    </div>
+
+    <button class="btn btn-primary">Dodaj</button>
+    <button class="btn btn-success">Zapisz</button>
+    <button class="btn btn-danger">Usuń</button>
+</div>
+```
+
+Jeżeli nagłówek jest niebieski, komunikat ma jasnozielone tło, a przyciski są kolorowe, style Bootstrap zostały dołączone prawidłowo.
+
+## Sprawdzenie działania JavaScript – rozwijane menu
+
+Dodaj do szablonu komponentu:
+
+```html
+<div class="container mt-4">
+    <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+            Wybierz przedmiot
+        </button>
+
+        <ul class="dropdown-menu">
+            <li><button class="dropdown-item" type="button">Informatyka</button></li>
+            <li><button class="dropdown-item" type="button">Matematyka</button></li>
+            <li><button class="dropdown-item" type="button">Programowanie</button></li>
+        </ul>
+    </div>
+</div>
+```
+
+Kliknij przycisk. Jeśli menu się rozwija, plik JavaScript Bootstrap działa prawidłowo.
+
+
+
 ### Krok 3. Ponowne uruchomienie aplikacji
 
 Jeśli serwer Angular jest uruchomiony, zatrzymaj go skrótem **Ctrl + C**. Następnie w terminalu wpisz:
@@ -107,11 +138,11 @@ ng serve
 
 Otwórz [http://localhost:4200](http://localhost:4200).
 
-## 4. Metoda II – katalog `public` i plik `index.html`
+# SPOSÓB 2 – katalog `public` i plik `index.html`
 
 Jest to alternatywna metoda, szczególnie wygodna w nowszych projektach Angular. Wybierz ją zamiast metody I, a nie równocześnie z nią.
 
-### Krok 1. Umieszczenie plików w katalogu `public`
+## Krok 1. Umieszczenie plików w katalogu `public`
 
 ```text
 projekt-angular/
@@ -130,7 +161,7 @@ projekt-angular/
 
 ### Krok 2. Sprawdzenie konfiguracji `angular.json`
 
-W sekcji `build.options` powinien znajdować się wpis udostępniający zawartość katalogu `public`:
+W sekcji `build.options` sprawdzasz czy jest udostępniony katalog: `public`:
 
 ```json
 "assets": [
