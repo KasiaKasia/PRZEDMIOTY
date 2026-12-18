@@ -12,7 +12,7 @@
             transition: transform 2s ease 1s;
 
             transform – właściwość, która się zmienia,np height, whidth, background-color, transform, opacity,
-            2s        – czas trwania przejścia, np: 1s, 0.2s, 500ms, 1.5s,
+            2s        – czas trwania przejścia, np: 1s, 0.2s, 500ms, 1.5s, .03s
             ease      – tempo przejścia, np: linear, ease-in, ease-out, ease-in-out, cubic-bezier(n,n,n,n),
             1s        – opóźnienie rozpoczęcia przejścia.
 
@@ -25,8 +25,15 @@
             width: 100px;
             height: 100px;
             background-color: steelblue;
+            margin: 35px;
 
-            transition: transform 2s ease 1s;
+            transition: transform 2s ease 1s, background .5s linear 1s;
+            /*   transition: all .5s linear 1s;*/
+            /*
+            transition-property: transform, background, border-color;
+            transition-duration: 2s, .5s, 1s;
+            transition-timing-function: ease, linear, ease-in-out;
+            */
         }
 
         /*
@@ -37,7 +44,10 @@
         */
 
         .kwadrat:hover {
-            transform: rotate(45deg);
+           /* transform: rotate(45deg); */
+            transform: scale(1.5);
+            background: tomato;
+            border-color: yellow;
         }
 
     </style>
