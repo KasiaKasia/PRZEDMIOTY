@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karta pracy – zaawansowane animacje CSS</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef3f8; color: #23354a; }
+header, footer { background: #173653; color: white; text-align: center; padding: 24px; }
+main { max-width: 1000px; margin: auto; padding: 24px; }
+section { background: white; padding: 24px; margin-bottom: 24px; border-radius: 12px; }
+h2 { color: #205782; }
+button { font: inherit; cursor: pointer; }
+/* ==========================================================
+   ZADANIE 1 – INTERAKTYWNA KARTA PRODUKTU 3D (15 pkt)
+   Uzupełnij wyłącznie CSS. 
+   Karta ma obracać się po najechaniu na nieruchomy kontener .produkt. 
+   Po odsunięciu kursora powinna płynnie wrócić do położenia początkowego.
+
+   1. Ustaw perspektywę 900px dla .produkt. (2 pkt)
+   2. Dla .karta ustaw transform-style: preserve-3d. (2 pkt)
+   3. Ustaw backface-visibility: hidden dla obu stron karty.
+      Tylną stronę obróć początkowo o 180 stopni wokół osi Y. (3 pkt)
+   4. Po najechaniu na .produkt obróć .karta o 180 stopni
+      wokół osi Y i przesuń ją o 8px w górę. (3 pkt)
+   5. Zastosuj płynne przejście transform trwające 0.8s
+      z funkcją ease-in-out. Powrót również ma być płynny. (2 pkt)
+   6. Po najechaniu na przycisk zmień jego kolor tła na #f59e0b
+      i powiększ go do 110%. Zmiana tła ma trwać 0.2s,
+      a transformacji 0.4s. (3 pkt)
+   ========================================================== */
+.produkt { width: 260px; height: 300px; margin: 30px auto; }
+.karta { position: relative; width: 100%; height: 100%; }
+.przod, .tyl { position: absolute; inset: 0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.przod { background: #dbeafe; color: #173653; }
+.tyl { background: #173653; color: white; }
+.symbol { font-size: 80px; }
+.kup { border: 0; border-radius: 8px; padding: 12px 24px; background: #3278a8; color: white; }
+/* MIEJSCE NA ROZWIĄZANIE ZADANIA 1 */
+
+/* ==========================================================
+   ZADANIE 2 – ANIMOWANY UKŁAD PLANETARNY (20 pkt)
+   Zbuduj model dwóch planet krążących wokół gwiazdy.
+   Nie zmieniaj struktury HTML ani położenia orbit.
+
+   1. Utwórz @keyframes obieg: obrót od 0deg do 360deg wokół środka elementu. (3 pkt)
+   2. Zastosuj animację obieg do obu orbit. 
+      Pierwsza ma wykonywać pełny obrót w 5s, druga w 9s. 
+	  Obie mają poruszać się ze stałą prędkością, bez końca. 
+	  Druga orbita ma obracać się w przeciwnym kierunku. (5 pkt)
+   3. Utwórz @keyframes pulsowanie dla gwiazdy:
+      0% i 100%: 
+	  scale(1), box-shadow 0 0 12px #fbbf24;
+      50%: 
+	  scale(1.15),  box-shadow 0 0 35px #fbbf24.
+      Animacja trwa 2s, ease-in-out, powtarza się bez końca. (4 pkt)
+   4. Utwórz @keyframes blask dla obu planet:
+      od opacity 0.5 do opacity 1. Animacja trwa 1s,
+      działa naprzemiennie w obu kierunkach bez końca.
+      Druga planeta rozpoczyna animację z opóźnieniem 0.5s. (4 pkt)
+   5. Po najechaniu na .kosmos zatrzymaj wszystkie pięć
+      animacji w aktualnej pozycji. 
+	  Po odsunięciu kursora  mają być kontynuowane, a nie uruchamiane od początku. (4 pkt)
+   ========================================================== */
+.kosmos { position: relative; width: 340px; height: 340px; margin: 20px auto; background: #0b1429; border-radius: 16px; overflow: hidden; }
+.gwiazda { position: absolute; width: 64px; height: 64px; top: calc(50% - 32px); left: calc(50% - 32px); border-radius: 50%; background: #fbbf24; }
+.orbita { position: absolute; border: 1px dashed #64748b; border-radius: 50%; }
+.orbita1 { width: 160px; height: 160px; top: 90px; left: 90px; }
+.orbita2 { width: 270px; height: 270px; top: 35px; left: 35px; }
+.planeta { position: absolute; border-radius: 50%; }
+.planeta1 { width: 24px; height: 24px; top: -12px; left: calc(50% - 12px); background: #38bdf8; }
+.planeta2 { width: 32px; height: 32px; top: -16px; left: calc(50% - 16px); background: #fb7185; }
+/* MIEJSCE NA ROZWIĄZANIE ZADANIA 2 */
+
+/* ==========================================================
+   ZADANIE 3 – ANIMOWANY PANEL POWIADOMIEŃ (15 pkt)
+   Powiadomienia mają pojawiać się kolejno po otwarciu strony.
+   Dodatkowo użytkownik może wyróżnić wybrane powiadomienie.
+
+   1. Utwórz @keyframes wejscie z trzema etapami:
+      0%: translateX(120px) scale(0.85), opacity: 0;
+      70%: translateX(-10px) scale(1.03), opacity: 1;
+      100%: translateX(0) scale(1), opacity: 1. (3 pkt)
+   2. Zastosuj animację do .wiadomosc: czas 0.7s,
+      ease-out, jedno wykonanie. Ustaw animation-fill-mode
+      tak, aby stan początkowy obowiązywał podczas opóźnienia,
+      a końcowy pozostał po zakończeniu animacji. (3 pkt)
+   3. Za pomocą :nth-child ustaw opóźnienia kolejnych
+      powiadomień: 0s, 0.4s, 0.8s. (2 pkt)
+   4. Po najechaniu na .wiadomosc przesuń wewnętrzny
+      element .tresc o 6px w prawo, powiększ go do 103%
+      i zmień tło na #dbeafe. Ustaw płynne przejście
+      obu właściwości trwające 0.3s. (3 pkt)
+   5. Utwórz @keyframes alarm dla .dzwonek:
+      0%, 100%: rotate(0deg); 25%: rotate(20deg);
+      75%: rotate(-20deg). Ustaw punkt obrotu na środku
+      górnej krawędzi. Animacja trwa 0.6s i powtarza się
+      bez końca wyłącznie po najechaniu na .wiadomosc. (4 pkt)
+   ========================================================== */
+.panel { max-width: 480px; margin: 24px auto; padding: 16px; overflow: hidden; background: #eef3f8; border-radius: 12px; }
+.wiadomosc { margin: 12px 0; }
+.tresc { display: flex; align-items: center; gap: 16px; padding: 16px; background: white; border-radius: 10px; border-left: 5px solid #3278a8; }
+.dzwonek { display: inline-block; font-size: 30px; }
+.tresc p { margin: 6px 0 0; font-size: 14px; }
+/* MIEJSCE NA ROZWIĄZANIE ZADANIA 3 */
+</style>
+</head>
+<body>
+	<header>
+		<h1>Zaawansowane animacje CSS</h1>
+		<p>Transition • Transform • Animation | 50 punktów</p>
+	</header>
+<main>
+	<section>
+	<h2>Zadanie 1 – Karta produktu (15 pkt)</h2>
+	<div class="produkt">
+		<div class="karta">
+			<div class="przod"><span class="symbol">🎧</span>
+			<h3>Sound Pro X</h3><p>Słuchawki bezprzewodowe</p></div>
+				<div class="tyl">
+					<h3>Sound Pro X</h3>
+					<p>Redukcja hałasu<br>40 godzin pracy</p>
+					<h3>299 zł</h3>
+					<button class="kup" type="button">Kup teraz</button>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section>
+	<h2>Zadanie 2 – Układ planetarny (20 pkt)</h2>
+	<div class="kosmos">
+		<div class="gwiazda"></div>
+		<div class="orbita orbita1">
+			<div class="planeta planeta1"></div>
+		</div>
+		<div class="orbita orbita2">
+			<div class="planeta planeta2"></div>
+		</div>
+	</div>
+	</section>
+	<section><h2>Zadanie 3 – Panel powiadomień (15 pkt)</h2>
+	<div class="panel">
+		<div class="wiadomosc">
+			<div class="tresc">
+				<span class="dzwonek">🔔</span>
+				<div>
+					<strong>Nowa wiadomość</strong>
+					<p>Otrzymano wiadomość od administratora.</p>
+				</div>
+			</div>
+		</div>
+		<div class="wiadomosc">
+			<div class="tresc">
+				<span class="dzwonek">🔔</span>
+				<div>
+					<strong>Aktualizacja systemu</strong>
+					<p>Dostępna jest nowa wersja aplikacji.</p>
+				</div>
+			</div>
+		</div>
+		<div class="wiadomosc">
+			<div class="tresc"><span class="dzwonek">🔔</span>
+				<div>
+					<strong>Zadanie zakończone</strong>
+					<p>Twój projekt został zapisany.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	</section>
+</main>
+	<footer>Karta pracy – CSS | 3 zadania</footer>
+</body>
+</html>
