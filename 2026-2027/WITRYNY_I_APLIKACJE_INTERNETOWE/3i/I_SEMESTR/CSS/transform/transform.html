@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Przekształcenia CSS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+        }
+
+        .galeria {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 60px;
+            padding: 80px;
+        }
+
+        .kwadrat {
+            width: 120px;
+            height: 120px;
+            background-color: steelblue;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            transition: transform 0.5s;
+        }
+
+        .przesuniecie:hover {
+            transform: translate(30px, 30px);
+        }
+
+        .obrot:hover {
+            transform: rotate(45deg);
+        }
+
+        .skalowanie:hover {
+            transform: scale(1.5);
+        }
+
+        .pochylenie:hover {
+            transform: skew(20deg, 10deg);
+        }
+
+        .polaczenie:hover {
+            transform: rotate(45deg) scale(1.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Przekształcenia elementów w CSS</h1>
+
+    <div class="galeria">
+
+        <div class="kwadrat przesuniecie">Translate</div>
+
+        <div class="kwadrat obrot">Rotate</div>
+
+        <div class="kwadrat skalowanie">Scale</div>
+
+        <div class="kwadrat pochylenie">Skew</div>
+
+        <div class="kwadrat polaczenie">Połączenie</div>
+
+    </div>
+
+</body>
+</html>
