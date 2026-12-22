@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karta pracy – animacje CSS</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #eef3f8; color: #23354a; }
+        header, footer { background: #173653; color: white; text-align: center; padding: 24px; }
+        main { max-width: 900px; margin: auto; padding: 24px; }
+        section { background: white; padding: 24px; margin-bottom: 24px; border-radius: 12px; }
+        h2 { color: #205782; }
+
+        /* =====================================================
+           ZADANIE 1 – INTERAKTYWNA KARTA PRODUKTU (10 pkt)
+           Uzupełnij wyłącznie CSS. Nie zmieniaj kodu HTML.
+
+           1. Po najechaniu na .produkt przesuń element .karta
+              o 10px w górę i powiększ go do 105%.
+              Zastosuj jedną właściwość transform. (3 pkt)
+           2. Zmień tło karty na #dbeafe po najechaniu
+              na .produkt. (2 pkt)
+           3. Ustaw płynne przejście transform i background-color
+              trwające 0.4s, również po odsunięciu kursora. (3 pkt)
+           4. Po najechaniu na .kup zmień jego tło na #f59e0b.
+              Zmiana ma trwać 0.3s w obu kierunkach. (2 pkt)
+           ===================================================== */
+        .produkt { width: 250px; max-width: 100%; margin: 30px auto; }
+        .karta { padding: 24px; text-align: center; background: #eef3f8; border-radius: 12px; }
+        .symbol { font-size: 64px; }
+        .kup { border: 0; padding: 12px 24px; border-radius: 8px; background: #3278a8; color: white; cursor: pointer; }
+
+        /* MIEJSCE NA ROZWIĄZANIE ZADANIA 1 */
+
+
+        /* =====================================================
+           ZADANIE 2 – ANIMOWANA PIŁKA (10 pkt)
+           Piłka ma podskakiwać automatycznie po otwarciu strony.
+
+           1. Utwórz animację @keyframes skok. W etapach 0% i 100%
+              ustaw translateY(0), a w etapie 50% przesuń piłkę
+              o 100px w górę za pomocą transform. (4 pkt)
+           2. Przypisz animację skok do klasy .pilka. (2 pkt)
+           3. Ustaw czas animacji na 1.5s, funkcję ease-in-out
+              oraz nieskończoną liczbę powtórzeń. (2 pkt)
+           4. Po najechaniu na .boisko zatrzymaj animację za pomocą
+              animation-play-state. Po odsunięciu kursora animacja
+              ma być kontynuowana. (2 pkt)
+           ===================================================== */
+        .boisko { height: 210px; max-width: 420px; margin: 20px auto; background: #e0f2fe; border-bottom: 8px solid #15803d; border-radius: 12px 12px 0 0; display: flex; justify-content: center; align-items: flex-end; }
+        .pilka { width: 52px; height: 52px; background: #f59e0b; border: 3px solid #b45309; border-radius: 50%; }
+
+        /* MIEJSCE NA ROZWIĄZANIE ZADANIA 2 */
+
+
+        /* =====================================================
+           ZADANIE 3 – ANIMOWANY PANEL POWIADOMIEŃ (10 pkt)
+           Powiadomienia mają płynnie pojawić się po otwarciu strony.
+
+           1. Utwórz @keyframes wejscie z dwoma etapami:
+              0%: opacity: 0 oraz translateX(-50px),
+              100%: opacity: 1 oraz translateX(0).
+              Do przesunięcia zastosuj transform. (3 pkt)
+           2. Przypisz animację do .wiadomosc. Ustaw czas 1s,
+              jedno wykonanie oraz animation-fill-mode: both. (3 pkt)
+           3. Ustaw opóźnienie drugiego powiadomienia na 0.5s,
+              korzystając z klasy .drugie. (2 pkt)
+           4. Po najechaniu na .wiadomosc zmień tło na #dbeafe.
+              Zastosuj transition trwające 0.3s, aby zmiana
+              była płynna w obu kierunkach. (2 pkt)
+           ===================================================== */
+        .panel { max-width: 480px; margin: 20px auto; padding: 16px; background: #eef3f8; border-radius: 12px; overflow: hidden; }
+        .wiadomosc { padding: 16px; margin: 12px 0; background: white; border-radius: 8px; border-left: 5px solid #3278a8; }
+        .wiadomosc p { margin: 6px 0 0; }
+
+        /* MIEJSCE NA ROZWIĄZANIE ZADANIA 3 */
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Animacje CSS</h1>
+        <p>Transition • Transform • Animation | 30 punktów</p>
+    </header>
+    <main>
+        <section>
+            <h2>Zadanie 1 – Interaktywna karta produktu (10 pkt)</h2>
+            <div class="produkt">
+                <div class="karta">
+                    <span class="symbol">🎧</span>
+                    <h3>Sound Pro X</h3>
+                    <p>Słuchawki bezprzewodowe</p>
+                    <p>299 zł</p>
+                    <button class="kup" type="button">Kup teraz</button>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Zadanie 2 – Animowana piłka (10 pkt)</h2>
+            <div class="boisko">
+                <div class="pilka"></div>
+            </div>
+        </section>
+        <section>
+            <h2>Zadanie 3 – Panel powiadomień (10 pkt)</h2>
+            <div class="panel">
+                <div class="wiadomosc">
+                    <strong>🔔 Nowa wiadomość</strong>
+                    <p>Otrzymano wiadomość od administratora.</p>
+                </div>
+                <div class="wiadomosc drugie">
+                    <strong>🔔 Aktualizacja systemu</strong>
+                    <p>Dostępna jest nowa wersja aplikacji.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>Karta pracy – CSS | 3 zadania</footer>
+</body>
+</html>

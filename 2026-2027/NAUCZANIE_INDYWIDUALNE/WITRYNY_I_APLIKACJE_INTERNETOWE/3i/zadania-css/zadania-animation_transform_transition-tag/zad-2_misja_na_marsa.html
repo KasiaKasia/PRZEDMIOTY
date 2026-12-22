@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misja na Marsa</title>
+<style>
+  
+* { box-sizing: border-box; }
+.ikona { display: inline-block; font-size: 44px; }
+.status { display: inline-block; width: 20px; height: 20px; background-color: #54cf91; border-radius: 50%; }
+button { background-color: #c56138; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; }
+
+/* ZADANIE 1 – UKŁAD STRONY (10 pkt)
+ 1. Usuń margines body, ustaw Arial, tło #10182b i biały tekst. (2 pkt)
+ 2. Ustaw szerokość main na 100% oraz wysokość na 650px. (1 pkt)
+ 3. Ustaw section po lewej stronie za pomocą float, szerokość 70%, wysokość 100% i padding 20px. (2 pkt)
+ 4. Ustaw aside po prawej stronie za pomocą float, szerokość 30%, wysokość 100%, padding 20px i tło #25324a. (2 pkt)
+    Oba panele mają mieć wysokość main – od nav do footer.
+ 5. Ustaw stopkę poniżej obu paneli za pomocą clear. (2 pkt)
+ 6. Wyśrodkuj tekst w nav. (1 pkt)
+*/
+
+/* Rozwiązanie zadania 1 */
+
+
+/* ZADANIE 2 – SELEKTORY CSS (10 pkt)
+ 1. Selektorem grupującym ustaw dla header i footer tło #283753,
+    wyśrodkowanie tekstu oraz padding 20px. (2 pkt)
+ 2. Ustaw dla nav tło #3278a8 i padding 15px. Selektorem potomka
+    ustaw dla linków w nav biały kolor, brak podkreślenia i margines 15px. (2 pkt)
+ 3. Selektorem bezpośredniego dziecka (>) ustaw kolor #edaa72
+    dla h2 będących bezpośrednimi dziećmi section. (2 pkt)
+ 4. Selektorem klasy ustaw dla .karta tło #2a3a55, padding 20px,
+    margines dolny 20px oraz zaokrąglenie narożników 10px. (2 pkt)
+ 5. Selektorem sąsiedniego rodzeństwa (+) pogrub akapit bezpośrednio po h3. (1 pkt)
+ 6. Selektorem ogólnego rodzeństwa (~) ustaw kolor #bbc9e0 dla wszystkich
+    akapitów będących rodzeństwem h3 i występujących po nim. (1 pkt)
+*/
+
+/* Rozwiązanie zadania 2 */
+
+
+/* ZADANIE 3 – TRANSFORM I TRANSITION (10 pkt)
+ Zastosuj pseudoklasę :hover. Przejścia zadeklaruj w stanie podstawowym,
+ aby efekty były płynne również po odsunięciu kursora.
+ 1. Po najechaniu na .planeta powiększ ją do 130% i obróć o 15 stopni.
+    Obie transformacje zapisz w jednej deklaracji. Czas przejścia 0.5s. (3 pkt)
+ 2. Po najechaniu na .karta przesuń ją o 10px do góry. Czas przejścia 0.3s. (2 pkt)
+ 3. Po najechaniu na button powiększ go do 110% i zmień tło na #e89451.
+    Oba przejścia mają trwać 0.4s. (3 pkt)
+ 4. Po najechaniu na link w nav zmień kolor tekstu na #ffdb65.
+    Czas przejścia 0.3s. (2 pkt)
+*/
+
+/* Rozwiązanie zadania 3 */
+
+
+/* ZADANIE 4 – ANIMATION I @KEYFRAMES (10 pkt)
+ 1. Utwórz animację lot dla .rakieta: w 0% i 100% położenie naturalne,
+    w 50% przesunięcie o 15px do góry. Czas 2s, ease-in-out,
+    nieskończona liczba powtórzeń. (4 pkt)
+ 2. Utwórz animację obrot dla .satelita: obrót od 0 do 360 stopni.
+    Czas 6s, linear, nieskończona liczba powtórzeń. (3 pkt)
+ 3. Utwórz animację pulsowanie dla .status: w 0% i 100% naturalny rozmiar
+    i opacity 1, w 50% rozmiar 150% i opacity 0.5.
+    Czas 1.5s, nieskończona liczba powtórzeń. (3 pkt)
+*/
+
+/* Rozwiązanie zadania 4 */
+
+</style>
+</head>
+<body>
+<header id="start">
+    <h1>Misja na Marsa</h1>
+    <p>Odkrywamy nieznane – wyprawa na Czerwoną Planetę</p>
+</header>
+<nav>
+    <a href="#start">Start</a>
+    <a href="#planety">Planety</a>
+    <a href="#zaloga">Załoga</a>
+    <a href="#kontakt">Kontakt</a>
+</nav>
+<main>
+    <section id="planety">
+        <h2>Eksploracja kosmosu</h2>
+        <article class="karta">
+            <span class="ikona planeta">🔴</span>
+            <h3>Czerwona Planeta</h3>
+            <p>Cel wyprawy: Mars</p>
+            <p>Poznaj tajemnice powierzchni i atmosfery Marsa.</p>
+            <button type="button">Odkryj planetę</button>
+        </article>
+        <article class="karta">
+            <span class="ikona rakieta">🚀</span>
+            <h3>Statek kosmiczny</h3>
+            <p>Etap misji: przygotowanie do startu</p>
+            <p>Statek jest przygotowywany do międzyplanetarnej podróży.</p>
+            <button type="button">Poznaj statek</button>
+        </article>
+    </section>
+    <aside id="zaloga">
+        <h2>Status misji</h2>
+        <span class="status"></span> Gotowy do startu
+        <p><span class="ikona satelita">🛰️</span></p>
+        <h3>Załoga</h3>
+        <p>Dowódca, pilot i inżynier pokładowy</p>
+        <p>Systemy komunikacji aktywne.</p>
+        <button type="button">Rozpocznij misję</button>
+    </aside>
+</main>
+<footer id="kontakt">
+    <p>Misja kosmiczna &copy; 2027</p>
+    <p>Autor: imię i nazwisko ucznia</p>
+</footer>
+</body>
+</html>
