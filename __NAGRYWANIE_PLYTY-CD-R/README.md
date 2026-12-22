@@ -7,7 +7,7 @@
 3. **Skopiuj pliki** lub foldery do napędu "Stacja dysków DVD RW".
 4. **Kliknij PRAWYM PRZYCISKIEM MYSZY w PUSTYM MIEJSCU folderu napędu i wybierz "Nagraj na dysku"** (w razie potrzeby wybierz "Pokaż więcej opcji" i tam wybierz "Nagraj na dysku" ). 
 
-<img src="img/opcja_nagraj.png" alt="Okno nagrywania płyty CD" width="400"> 
+<img src="img/opcja_nagraj.png" alt="Okno nagrywania płyty CD" width="400" height=300> 
 
 5. Pojawi się okno "Przygotuj dysk" wpisz tytuł dysku, **pozostaw domyślną szybkość nagrywania** i **kliknij** przycisk **"Dalej"**.
 
